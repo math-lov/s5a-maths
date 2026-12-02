@@ -712,6 +712,7 @@
     var partBar = el('div', 'iq-parts');
     partBar.setAttribute('role', 'group');
     partBar.setAttribute('aria-label', 'Jump to part / 跳至小題');
+    var partSig = '';
     outer.appendChild(partBar);
 
     var wrap = el('div', 'cg cg-split iq-player');
@@ -771,6 +772,29 @@
       return groups.length >= 2 ? groups : [];
     }
 
+    function renderPartBar(groups, activePart) {
+      var sig = groups.map(function (g) { return g.label + ':' + g.firstStep; }).join('|');
+      if (sig !== partSig) {
+        partBar.replaceChildren();
+        if (groups.length) {
+          var lbl = el('span', 'iq-parts-lbl');
+          bi(lbl, '小題：', 'Part:');
+          partBar.appendChild(lbl);
+          groups.forEach(function (g) {
+            var pb = el('button', 'btn btn-sm iq-part', g.label);
+            pb.type = 'button';
+            pb.onclick = function () { stopAuto(); at = g.firstStep; render(); };
+            partBar.appendChild(pb);
+          });
+        }
+        partSig = sig;
+      }
+      partBar.style.display = groups.length ? '' : 'none';
+      Array.prototype.forEach.call(partBar.querySelectorAll('.iq-part'), function (pb, i) {
+        pb.setAttribute('aria-pressed', String(!!groups[i] && activePart === groups[i].label));
+      });
+    }
+
     function render() {
       var spec = choices[chosen], steps = spec.steps || [], state = at ? steps[at - 1] : null;
       var partsList = stepPartsFor(spec);
@@ -780,23 +804,8 @@
       wrap.dataset.step = at;
       wrap.dataset.case = chosen;
 
-      // Update part-jump bar
-      partBar.replaceChildren();
-      if (groups.length) {
-        partBar.style.display = '';
-        var lbl = el('span', 'iq-parts-lbl');
-        bi(lbl, '小題：', 'Part:');
-        partBar.appendChild(lbl);
-        groups.forEach(function (g) {
-          var pb = el('button', 'btn btn-sm iq-part', g.label);
-          pb.type = 'button';
-          pb.setAttribute('aria-pressed', String(activePart === g.label));
-          pb.onclick = function () { stopAuto(); at = g.firstStep; render(); };
-          partBar.appendChild(pb);
-        });
-      } else {
-        partBar.style.display = 'none';
-      }
+      // Update part-jump bar without replacing buttons on every step
+      renderPartBar(groups, activePart);
 
       var prevView = at > 0 ? foldView(spec, at - 1) : null;
       var view = foldView(spec, at);
