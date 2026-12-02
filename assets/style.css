@@ -377,8 +377,15 @@ body[data-lang="both"] .start-meta .l-en { margin-top: 1px; font-size: 12px; }
    英文縮一級做次要層次，chip 亦窄一點（單語模式維持原字級） */
 .mchip .l-zh + .l-en { margin-left: 6px; }
 .mchip .l-zh + .l-en::before { content: "·"; margin-right: 6px; opacity: .5; }
-body[data-lang="both"] .mchip .l-en { font-size: 11px; opacity: .8; }
+body[data-lang="both"] .mchip .l-en { display: none; }
 .part-btn.done .mchip { background: #ffffff; }
+.card-cta {
+  flex: none; align-self: center; white-space: nowrap;
+  font-size: 12.5px; font-weight: 800; color: var(--primary-ink);
+  background: var(--primary-soft); border-radius: 999px; padding: 4px 10px;
+}
+.part-btn.done .card-cta { color: var(--ok-dark); background: #ffffff; }
+body[data-lang="both"] .card-cta .l-en { display: none; }
 .part-btn.done { border-color: var(--ok); background: var(--ok-soft); }
 .part-btn:disabled { cursor: default; opacity: .7; }
 .part-btn:disabled:hover { transform: none; box-shadow: var(--shadow); border-color: var(--line-soft); }
@@ -807,12 +814,18 @@ body[data-sol="hide"] .sol-card .sol-answer { display: none; }
 body[data-sol="hide"] .sol-card .sol-answer.on { display: block; }
 body[data-sol="show"] .sol-hint { display: none; }
 body[data-sol="show"] .hint-row { display: none; }
-.hint-row { display: grid; gap: 8px; margin-top: 12px; }
-.hint-count { font-size: 13.5px; color: var(--muted); font-weight: 700; }
+/* 題解提示：同一個面板承載提示、答案、全部步驟 */
+.sol-gate { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line-soft); }
+.sol-gate-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.sol-gate-head b { font-size: 14px; color: var(--primary-ink); }
+.sol-gate-status { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hint-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.hint-row .btn-primary { flex: 1 1 240px; }
+.hint-row .btn-ghost { flex: 0 1 auto; }
+.hint-count { flex: 1 1 100%; font-size: 13.5px; color: var(--muted); font-weight: 700; }
 .sol-hint {
-  font-size: 14.5px; color: var(--primary-ink); background: var(--primary-soft);
-  border-radius: var(--radius-sm); padding: 10px 12px; margin-top: 6px;
-  border-left: 4px solid var(--primary-bar);
+  font-size: 13.5px; line-height: 1.55; color: var(--muted);
+  background: transparent; border-radius: 0; padding: 0; margin: 0 0 4px;
 }
 
 /* 頁首標題：中英並列時上下兩行（唔會黏成「第 17 章…Chapter 17…」），
@@ -826,9 +839,14 @@ body[data-lang="both"] #notes-name .l-zh, body[data-lang="both"] #notes-name .l-
 
 .sol-head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
 .sol-head h2 { margin: 0; font-size: 20.5px; font-weight: 700; letter-spacing: 0; }
+body[data-lang="both"] .sol-head h2 .l-zh + .l-en { margin-left: 6px; font-size: .7em; color: var(--muted); }
+body[data-lang="both"] .sol-head .small .l-zh + .l-en { margin-left: 6px; }
+body[data-lang="both"] .sol-gate-head b .l-zh + .l-en { margin-left: 6px; }
+body[data-lang="both"] .sol-gate-status .l-zh + .l-en { margin-left: 6px; }
 
 /* minmax(0,1fr)：唯一的欄永遠唔會因為內容（例如好闊的算式）而撐爆卡片 */
 .steps { margin-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+.steps:empty { margin-top: 0; }
 .step { min-width: 0; }
 .step {
   background: var(--card); border: 1px solid var(--line-soft);
@@ -880,29 +898,11 @@ body[data-lang="both"] #notes-name .l-zh, body[data-lang="both"] #notes-name .l-
 .formula-row .formula { flex: 1 1 0%; min-width: 0; margin: 0; }
 .formula-row .marking { flex: none; margin-top: 0; }
 
-/* 下一個步驟：虛線佔位卡（點一下或按 Enter 顯示） */
-.step-next {
-  display: flex; align-items: center; gap: 10px; width: 100%;
-  font: inherit; font-family: inherit; text-align: left; cursor: pointer;
-  color: var(--muted); background: transparent;
-  border: 1.5px dashed var(--line); border-radius: var(--radius-sm);
-  padding: 10px 14px; transition: border-color .15s, background .15s, color .15s;
-}
-.step-next:hover, .step-next:focus-visible {
-  color: var(--primary-ink); border-color: var(--primary-line); background: var(--primary-soft);
-}
-.step-next-n {
-  flex: none; width: 26px; height: 26px; border-radius: 50%;
-  display: grid; place-items: center;
-  font-size: 12.5px; font-weight: 800; color: var(--muted);
-  border: 1.5px dashed var(--line); background: #fff;
-}
-.step-next:hover .step-next-n { color: var(--primary); border-color: var(--primary-line); }
-.step-next-t { font-size: 14px; font-weight: 700; }
-
 @media (max-width: 620px) {
   .formula-row { flex-direction: column; align-items: stretch; }
   .formula-row .marking { align-self: flex-end; margin-top: 2px; }
+  .sol-gate .hint-row .btn-primary { width: 100%; }
+  .sol-gate .hint-row .btn-ghost { flex: 1 1 calc(50% - 4px); }
 }
 @media (max-width: 620px) {
   .formula .katex { font-size: .94em; }
@@ -987,6 +987,29 @@ body[data-lang="both"] #notes-name .l-zh, body[data-lang="both"] #notes-name .l-
 .foot-nav { margin-top: 16px; }
 .foot-nav .btn { flex: 1; min-width: 140px; }
 
+/* 手機：固定作答列（提交／下一題），桌面與列印隱藏 */
+.sticky-action { display: none; }
+@media (max-width: 620px) {
+  .sticky-action {
+    display: flex; align-items: center; gap: var(--sp-2);
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 28;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    background: var(--card); border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 16px rgba(52, 38, 25, .10);
+  }
+  .sticky-meta {
+    flex: 1 1 auto; min-width: 0;
+    font-size: 12.5px; font-weight: 700; color: var(--muted);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .sticky-action .btn { flex: 0 0 auto; min-height: 44px; padding: 8px 12px; font-size: 14px; }
+  .sticky-action [data-sticky-submit] { flex: 1 1 auto; }
+  body.has-sticky { padding-bottom: 96px; }
+}
+@media print {
+  .sticky-action { display: none !important; }
+}
+
 /* ── 一鍵複製 LLM 提問 Prompt ─────────────────────────────────────────── */
 .btn-prompt { margin-top: 12px; font-weight: 700; background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent-ink); }
 .btn-prompt:hover { background: #ffe9d5; border-color: var(--accent); }
@@ -1035,6 +1058,7 @@ body[data-lang="both"] #notes-name .l-zh, body[data-lang="both"] #notes-name .l-
   .start-panel { flex-direction: column; align-items: stretch; padding: 14px 16px; }
   .start-copy { flex: 0 0 auto; }
   .start-actions .btn { width: 100%; }
+  .card-cta { font-size: 12px; padding: 4px 8px; }
   /* 窄屏：長卷的題號列改用 select，唔會再切半；桌面保留可直接掃視的題號列 */
   .pagenav { display: none; }
   .pagenav-jump { display: flex; align-items: center; gap: var(--sp-2); width: 100%; }
@@ -1593,7 +1617,7 @@ body[data-lang="both"] .demo-shell h1 .l-en {
 
 @media print {
   .topbar, .pagenav, .foot-nav, .langbar, .btn-prompt, .pm-step, .prompt-modal,
-  .check-row, .hint-row, .sol-hint { display: none; }
+  .check-row, .hint-row, .sol-hint, .sol-gate { display: none; }
   .card { box-shadow: none; break-inside: avoid; }
   body { background: #fff; }
 }

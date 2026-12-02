@@ -64,8 +64,8 @@
     tip: { zh: "帶得走的技巧：", en: "Take-away tip: " },
     bonus: { zh: "加分題", en: "Bonus" },
     hint: {
-      zh: "題解已收起 —— 先自己在紙上做一次，做完再按右上角「顯示題解」對答案。",
-      en: "Solutions are hidden — try it on paper first, then press 'Show solutions' at the top right to check."
+      zh: "先自己在紙上做一次；需要方向才按提示，不要一開始就看答案。",
+      en: "Try it on paper first. Use a hint only when you need a nudge — don't jump straight to the answer."
     },
     usage: {
       zh: "每題一頁，答案與題解預設收起 —— 先自己動手做一次：選擇題揀好選項再按「提交答案」；長題把每小題的答案填在輸入格再提交。做完才按右上角「顯示題解」核對步驟。",
@@ -102,6 +102,7 @@
     pmCopyFail: { zh: "複製失敗，請手動選取下面的文字複製", en: "Copy failed — please select the text below and copy manually" },
     /* MC：揀好選項之後按這個才對答案（唔會一點即對） */
     check: { zh: "提交答案", en: "Submit answer" },
+    stickySubmit: { zh: "提交", en: "Submit" },
     /* 快測（ch17-qc）：即時回饋／提交後回饋、輸入框與多選格 */
     quickSubmit: { zh: "提交答案", en: "Submit answer" },
     /* 長題：在題目最後輸入每小題的數字答案，提交後逐格顯示對錯 */
@@ -164,8 +165,6 @@
     hintsDone: { zh: "提示已全部顯示 —— 再按一次可睇埋陷阱與技巧。", en: "All hints shown — press again to see the traps and tips too." },
     showAnswer: { zh: "顯示答案", en: "Show answer" },
     hideAnswer: { zh: "收起答案", en: "Hide answer" },
-    /* 下一個步驟的佔位卡（點一下或按 Enter 顯示） */
-    stepNext: { zh: "點一下或按 Enter 顯示", en: "Click or press Enter to reveal" },
     pmHint: {
       zh: "先寫下你卡住的地方，勾選想要的選項，再按「複製」。下面的內容可以直接修改。",
       en: "Write where you are stuck, tick the options you want, then press Copy. You can edit the text below directly."
@@ -581,6 +580,15 @@
     items.forEach(function (it) { box.appendChild(mchip(it.zh, it.en)); });
     return box;
   }
+  function cardCta(pct) {
+    var c = el("span", "card-cta");
+    c.appendChild(pairSpan(pct >= 100
+      ? { zh: "重溫", en: "Review" }
+      : pct > 0
+        ? { zh: "繼續", en: "Continue" }
+        : { zh: "開始", en: "Start" }));
+    return c;
+  }
 
   function renderIndex() {
     var host = qs("#parts");
@@ -608,15 +616,17 @@
       var paper = (part.meta && part.meta.paper) || "";
       if (paper) meta.appendChild(el("div", "t-paper", paper));   /* 語言中立，不重複顯示 */
       meta.appendChild(mchips([
-        { zh: (s.questions || 0) + " 題", en: (s.questions || 0) + " questions" },
         {
-          zh: (s.marks || 0) + " 分" + (s.bonus ? "（+" + s.bonus + " 加分）" : ""),
-          en: (s.marks || 0) + " marks" + (s.bonus ? " (+" + s.bonus + ")" : "")
+          zh: (s.questions || 0) + " 題 · " + (s.marks || 0) + " 分" +
+            (s.bonus ? "（+" + s.bonus + " 加分）" : ""),
+          en: (s.questions || 0) + " questions · " + (s.marks || 0) + " marks" +
+            (s.bonus ? " (+" + s.bonus + ")" : "")
         },
         { zh: "已掌握 " + pct + "%", en: pct + "% mastered" }
       ]));
       body.appendChild(meta);
       btn.appendChild(body);
+      btn.appendChild(cardCta(pct));
       btn.onclick = function () { go("quiz.html?c=" + encodeURIComponent(part.id)); };
       host.appendChild(btn);
     });
@@ -645,15 +655,16 @@
         var meta = el("div", "t-meta");
         meta.appendChild(mchips([
           {
-            zh: st.sections + " 節" + (st.live < st.sections ? "（已上線 " + st.live + " 節）" : ""),
-            en: st.sections + " sections" + (st.live < st.sections ? " (" + st.live + " online)" : "")
+            zh: st.sections + " 節 · " + st.questions + " 題 · " + st.marks + " 分" +
+              (st.live < st.sections ? "（已上線 " + st.live + " 節）" : ""),
+            en: st.sections + " sections · " + st.questions + " questions · " + st.marks + " marks" +
+              (st.live < st.sections ? " (" + st.live + " online)" : "")
           },
-          { zh: st.questions + " 題", en: st.questions + " questions" },
-          { zh: st.marks + " 分", en: st.marks + " marks" },
           { zh: "已掌握 " + st.pct + "%", en: st.pct + "% mastered" }
         ]));
         body.appendChild(meta);
         btn.appendChild(body);
+        btn.appendChild(cardCta(st.pct));
         btn.onclick = function () { go("chapter.html?ch=" + encodeURIComponent(ch.id)); };
         cwHost.appendChild(btn);
       });
@@ -945,12 +956,15 @@
       var mt = el("div", "t-meta");
       var ss = part.stats || {};
       mt.appendChild(mchips([
-        { zh: (ss.questions || 0) + " 題", en: (ss.questions || 0) + " questions" },
-        { zh: (ss.marks || 0) + " 分", en: (ss.marks || 0) + " marks" },
+        {
+          zh: (ss.questions || 0) + " 題 · " + (ss.marks || 0) + " 分",
+          en: (ss.questions || 0) + " questions · " + (ss.marks || 0) + " marks"
+        },
         { zh: "已掌握 " + pct + "%", en: pct + "% mastered" }
       ]));
       tb.appendChild(mt);
       btn.appendChild(tb);
+      btn.appendChild(cardCta(pct));
       btn.onclick = function () { go("quiz.html?c=" + encodeURIComponent(part.id)); };
       list.appendChild(btn);
     });
@@ -1204,6 +1218,7 @@
   function renderPage(pages, cur, id, part) {
     var body = qs("#quiz-body");
     body.innerHTML = "";
+    clearStickyAction();
     STEP_REVEAL = null;
     /* 每次重畫重新登記 ← →（總覽頁都可以用；Enter 只限題目頁，見下） */
     KEYNAV = { pages: pages, cur: cur, id: id, reveal: null };
@@ -2656,18 +2671,6 @@
       }
       stepsHost.appendChild(box);
     });
-    /* 還有未顯示的步驟：放一張虛線佔位卡，點一下（或按 Enter）就顯示下一步 */
-    if (solHidden() && shown < total) {
-      var nx = el("button", "step-next");
-      nx.type = "button";
-      nx.setAttribute("data-hint-next", String(shown + 1));
-      nx.appendChild(el("span", "step-next-n", String(shown + 1)));
-      var nxt = el("span", "step-next-t");
-      nxt.appendChild(pairSpan(UI.stepNext));
-      nx.appendChild(nxt);
-      nx.onclick = revealNext;
-      stepsHost.appendChild(nx);
-    }
     card.appendChild(stepsHost);
 
     /* 圖／陷阱／技巧：收起題解時一併收起（提示揭曉完才出現） */
@@ -2730,8 +2733,26 @@
       extra.appendChild(ad);
     }
 
-    /* 收起題解時：逐步提示 + 一次顯示全部 */
+    /* 收起題解時：提示、答案、全部步驟收在同一個 sol-gate。
+       唔再另放虛線「下一步」卡：同一個動作只留一個入口。 */
     if (solHidden()) {
+      var gate = el("div", "sol-gate");
+      gate.setAttribute("role", "group");
+      gate.setAttribute("aria-label", "題解提示 / Solution hints");
+      gate.appendChild(pair(UI.hint, "div", "sol-hint bi"));
+
+      var gateHead = el("div", "sol-gate-head");
+      var gt = el("b");
+      gt.appendChild(pairSpan({ zh: "要幫忙嗎？", en: "Need a hand?" }));
+      gateHead.appendChild(gt);
+      var gs = el("span", "sol-gate-status");
+      gs.appendChild(pairSpan({
+        zh: "已顯示 " + shown + " / " + total + " 步",
+        en: shown + " / " + total + " steps shown"
+      }));
+      gateHead.appendChild(gs);
+      gate.appendChild(gateHead);
+
       var hr = el("div", "hint-row");
       if (shown < total) {
         var hb = el("button", "btn btn-sm btn-primary");
@@ -2768,17 +2789,67 @@
         if (refresh) refresh();
       };
       hr.appendChild(ab);
-      card.appendChild(hr);
+      gate.appendChild(hr);
+      card.appendChild(gate);
     }
     /* 鍵盤 Enter 用：還有未顯示的步驟時才生效 */
     STEP_REVEAL = (solHidden() && shown < total) ? revealNext : null;
     return card;
   }
 
+  function clearStickyAction() {
+    var old = qs(".sticky-action");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    if (STICKY_MO) {
+      try { STICKY_MO.disconnect(); } catch (e) {}
+      STICKY_MO = null;
+    }
+    STICKY_SUBMIT = null;
+    STICKY_BTN = null;
+    document.body.classList.remove("has-sticky");
+  }
+
+  function syncSticky() {
+    if (!STICKY_SUBMIT || !STICKY_BTN) return;
+    STICKY_BTN.disabled = !!STICKY_SUBMIT.disabled;
+    STICKY_BTN.setAttribute("aria-disabled", STICKY_BTN.disabled ? "true" : "false");
+  }
+
+  /* 手機固定列：鏡像題目本身的提交按鈕，不另寫一套答案邏輯。
+     只在題目頁建立；總覽頁和列印都會隱藏。 */
+  function mountStickyAction(body, q, pages, cur, id) {
+    clearStickyAction();
+    var submit = qs("[data-check], [data-quick-submit], [data-ans-submit], [data-review-check]", body);
+    if (!submit) return;
+    var bar = el("div", "sticky-action");
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "作答操作 / Answer actions");
+    var meta = el("span", "sticky-meta", q.code + " · " + cur + " / " + (pages.length - 1));
+    bar.appendChild(meta);
+    var sbtn = el("button", "btn btn-sm btn-primary");
+    sbtn.setAttribute("data-sticky-submit", "1");
+    setPair(sbtn, UI.stickySubmit);
+    sbtn.onclick = function () { if (!submit.disabled) submit.click(); };
+    bar.appendChild(sbtn);
+    var nbtn = el("button", "btn btn-sm btn-ghost");
+    setPairArrow(nbtn, { zh: "下一題", en: "Next" }, "→", "end");
+    nbtn.disabled = cur >= pages.length - 1;
+    nbtn.onclick = function () { gotoPage(id, cur + 1); };
+    bar.appendChild(nbtn);
+    document.body.appendChild(bar);
+    document.body.classList.add("has-sticky");
+    STICKY_SUBMIT = submit;
+    STICKY_BTN = sbtn;
+    syncSticky();
+    if (window.MutationObserver) {
+      STICKY_MO = new MutationObserver(syncSticky);
+      STICKY_MO.observe(submit, { attributes: true, attributeFilter: ["disabled"] });
+    }
+  }
+
   function renderQuestion(body, p, pages, cur, id, part) {
     var q = p.q;
     var qc = questionCard(q);
-    qc.appendChild(pair(UI.hint, "div", "sol-hint bi"));
     /* 每題的主按鈕：涵蓋整題的 prompt */
     if (llmOn()) {
       var pb = el("button", "btn btn-sm btn-prompt");
@@ -2875,6 +2946,7 @@
     row2.appendChild(idx);
     foot.appendChild(row2);
     body.appendChild(foot);
+    mountStickyAction(body, q, pages, cur, id);
 
     if (solHidden()) scrollToTopOf(body);
 
@@ -2894,6 +2966,12 @@
     if (t.isContentEditable) return false;
     return true;
   }
+  /* 選項／輸入格一變，手機固定列的提交狀態同步更新。
+     一定要用 bubble 階段：capture 會在原本的 onchange 之前跑，見到舊狀態。 */
+  document.addEventListener("change", syncSticky, false);
+  document.addEventListener("input", syncSticky, false);
+  document.addEventListener("click", syncSticky, false);
+
   document.addEventListener("keydown", function (e) {
     if (!keyNavOn(e)) return;
     if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
@@ -2921,6 +2999,9 @@
   ──────────────────────────────────────────────────────────────────────── */
   var META = null;                                   // 目前這份測驗的 meta
   var refreshCurrent = null;                         // 重畫目前這一題（提示／顯示題解用）
+  var STICKY_SUBMIT = null;                          // 手機固定列要同步的原始提交按鈕
+  var STICKY_BTN = null;                             // 手機固定列的提交按鈕
+  var STICKY_MO = null;                              // 同步 disabled 狀態的 observer
   var KEYNAV = null;                                 // 目前這一頁的鍵盤操作（← → 換題、Enter 顯示下一步）
   var STEP_REVEAL = null;                            // 由 solutionCard 登記的「顯示下一步」
   var TPLS = (INDEX && INDEX.promptTemplates) || null;

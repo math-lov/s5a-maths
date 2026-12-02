@@ -123,9 +123,11 @@ ok(/先試後明白/.test(home.$(".safety-note").textContent), "安全卡載明�
 ok(!!home.$(".part-btn .ring"), "每份測驗都有進度環");
 const qMeta = (home.$(".part-btn .t-meta") || {}).textContent || "";
 ok(/11 題/.test(qMeta) && /38 分/.test(qMeta), "顯示題數與分數");
-ok(home.$$(".part-btn .mchips .mchip").length >= 3 &&
+ok(home.$$(".part-btn .mchips .mchip").length >= 2 &&
   /11 題/.test(home.$(".part-btn .mchips .mchip").textContent || ""),
-  "題數／分數／掌握度改用細 chip 顯示（實際 " + home.$$(".part-btn .mchip").length + " 粒）");
+  "題數／分數合併成細 chip，掌握度獨立顯示（實際 " + home.$$(".part-btn .mchip").length + " 粒）");
+ok(!!home.$(".part-btn .card-cta") && /開始/.test(home.$(".part-btn .card-cta").textContent || ""),
+  "每張課題卡有開始 CTA");
 ok(!!home.$(".safety-note") && /沒有分數/.test(home.$(".safety-note").textContent), "有心理安全卡");
 const homeSafetyMore = home.$(".safety-note details");
 ok(!!homeSafetyMore && homeSafetyMore.open === false &&
@@ -174,6 +176,7 @@ ovJumpSel.value = "1";
 ovJumpSel.dispatchEvent(new ovJumpNav.ctx.window.Event("change", { bubbles: true }));
 ok(ovJumpNav.ctx.window.__S5A_LAST_NAV === "quiz.html?c=ch10-test&p=1",
   "手機題號 select 可以直接跳到指定題目");
+ok(!ov.$(".sticky-action"), "總覽頁沒有固定作答列");
 ok(ov.$$("#quiz-body .btn").length >= total, "總覽有跳去各題的按鈕");
 ok(!!ov.$("#sol-toggle"), "有收起題解的按鈕");
 ok(!!ov.$(".mark-legend") && /method mark/.test(ov.$(".mark-legend").textContent),
@@ -245,6 +248,21 @@ ok(!q1c.$(".answer-box").classList.contains("on"),
 ok(/已掌握 1 \/ 11 題/.test((q1c.$("#quiz-progress") || {}).textContent || ""),
   "進度文字正常（不再是 [object Object]）");
 
+/* 手機固定作答列：直接鏡像題目本身的提交按鈕 */
+const sticky = boot("quiz.html", "?c=ch10-test&p=1");
+const stickySubmit = sticky.$(".sticky-action [data-sticky-submit]");
+ok(!!stickySubmit && stickySubmit.disabled === true,
+  "手機固定列有提交按鈕，未選答案時停用");
+sticky.$$(".opt").find((b) => b.dataset.opt === "B").click();
+ok(stickySubmit.disabled === false, "選答案後固定列提交按鈕同步可按");
+stickySubmit.click();
+ok(!!sticky.$("[data-feedback=ok]"), "按固定列提交會走原本的答案核對流程");
+const stickyNav = boot("quiz.html", "?c=ch10-test&p=1");
+stickyNav.$(".sticky-action .btn-ghost").click();
+ok(stickyNav.ctx.window.__S5A_LAST_NAV === "quiz.html?c=ch10-test&p=2",
+  "手機固定列可以直接去下一題");
+ok(!!stickyNav.$("body.has-sticky"), "手機固定列會為頁尾預留空間");
+
 /* 中英並列：語言中立的符號（箭頭／✓）唔可以寫入 {zh, en} 字串，否則會出兩次 */
 const countOf = (s, ch) => (s.match(new RegExp(ch, "g")) || []).length;
 const footFresh = (boot("quiz.html", "?c=ch10-test&p=1").$(".foot-nav") || {}).textContent || "";
@@ -268,6 +286,7 @@ const qh = boot("quiz.html", "?c=ch10-test&p=1");
 ok(qh.doc.body.getAttribute("data-sol") === "hide", "新瀏覽器進入題目時已自動收起題解");
 ok(qh.$$(".sol-card .steps .step").length === 0, "收起題解後先不顯示步驟");
 ok(!!qh.$("[data-hint]"), "有「顯示提示」按鈕");
+ok(!!qh.$(".sol-gate .sol-hint"), "提示說明與提示按鈕在同一個 sol-gate 內");
 qh.$("[data-hint]").click();
 ok(qh.$$(".sol-card .steps .step").length === 1, "按一次提示 → 顯示第 1 步");
 qh.$("[data-hint]").click();
@@ -277,13 +296,16 @@ ok(!!qh.$(".sol-card .sol-extra"),
 ok(!!qh.$(".answer-box.sol-answer") && !qh.$(".answer-box").classList.contains("on"),
   "收起題解且未作答時，答案欄未揭曉（收起題解不再顯示答案）");
 
-/* 評分代號貼在算式右手邊（跟算式同一行）＋「點一下／Enter 顯示下一步」 */
+/* 評分代號貼在算式右手邊（跟算式同一行）＋提示集中在單一面板 */
 const kn = boot("quiz.html", "?c=ch17-2&p=1");
-ok(!!kn.$(".step-next"), "收起題解時有虛線佔位卡（下一步）");
-ok(kn.$(".step-next .step-next-n").textContent === "1", "佔位卡標明第 1 步");
-kn.$(".step-next").click();
-ok(kn.$$(".sol-card .steps .step").length === 1, "點佔位卡 → 顯示第 1 步");
-ok(kn.$(".step-next .step-next-n").textContent === "2", "點完之後佔位卡換成第 2 步");
+ok(!!kn.$(".sol-gate [data-hint]") && kn.$$(".step-next").length === 0,
+  "提示收在單一 sol-gate，沒有重複的虛線佔位卡");
+ok(/已顯示 0 \/ \d+ 步/.test((kn.$(".sol-gate-status") || {}).textContent || ""),
+  "面板顯示目前已揭曉步數");
+kn.$("[data-hint]").click();
+ok(kn.$$(".sol-card .steps .step").length === 1, "按提示 → 顯示第 1 步");
+ok(/已顯示 1 \/ \d+ 步/.test((kn.$(".sol-gate-status") || {}).textContent || ""),
+  "面板步數同步更新");
 const knEv = new (kn.ctx.window.KeyboardEvent)("keydown", { key: "Enter", bubbles: true, cancelable: true });
 kn.doc.body.dispatchEvent(knEv);
 ok(kn.$$(".sol-card .steps .step").length === 2, "按 Enter → 顯示下一步");
@@ -300,7 +322,8 @@ ok(fr.$$(".formula-row .marking").length === fr.$$(".sol-card .step .marking").l
   "每個評分代號都貼在算式右手邊（沒有一個留在文字下面）");
 ok(fr.$$(".sol-card .step").every((s) => !s.querySelector(".formula") || !!s.querySelector(".formula-row")),
   "有算式的步驟都用 .formula-row 包住，代號與算式同一行");
-ok(fr.$$(".step-next").length === 0, "題解全部顯示時沒有佔位卡");
+ok(fr.$$(".step-next").length === 0 && !fr.$(".sol-gate"),
+  "題解全部顯示時沒有提示面板或佔位卡");
 
 /* 鍵盤 ← → 換頁：總覽頁一樣有效，第一頁按 ← 唔攔截，輸入格內唔搶按鍵 */
 const kaFirst = boot("quiz.html", "?c=ch17-2&p=0");
@@ -513,6 +536,7 @@ ok(!!chapterSummary && /第 17 章分三節/.test(chapterSummary.textContent) &&
 ok(chPage.$$("#chapter-body .part-btn").length === (CH17.sections || []).length,
   "章節頁列出 " + (CH17.sections || []).length + " 節（實際 " +
   chPage.$$("#chapter-body .part-btn").length + "）");
+ok(!!chPage.$("#chapter-body .part-btn .card-cta"), "章節卡有開始／繼續 CTA");
 const soonBtns = chPage.$$("#chapter-body .part-btn[disabled]");
 const liveBtns = chPage.$$("#chapter-body .part-btn").filter((b) => !b.disabled);
 ok(soonBtns.length === 0 && liveBtns.length === 4,

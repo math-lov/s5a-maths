@@ -1,6 +1,6 @@
 # 5A 數學溫習站 · 介面設計交接文件
 
-> 最近更新：2026-12-02（P0 首屏與導航：首頁「接下來」入口、章節／總覽說明收摺、題號列 pinned 總覽＋手機 select；P1 未開始）
+> 最近更新：2026-12-02（P0 首屏與導航完成；P1 題解控制、卡片密度與手機固定作答列完成）
 > 適用：任何改 `assets/style.css`／`assets/app.js`／三個 HTML 的工作
 > 相關：`docs/ADD-CONTENT-HANDOFF.md`（加題目內容）、`README.md`（整體流程）
 
@@ -186,16 +186,21 @@ $ch = "C:\Program Files\Google\Chrome\Application\chrome.exe"
 - **測驗總覽**：`.start-row` 的節跳轉按鈕提前，第一個節用 `btn-primary`；`.how-paper` 改成預設收起的 `<details>`。
 - **題號列**：`.pagenav` 的「總覽」固定在 scroll track 外；`.pagenav-track` 只在有得捲的方向加漸變；手機改用 `.pagenav-jump select`，不再切半題號。當前頁有 `aria-current="page"`。
 
-### 5.1 介面（P1，未開始，老師已同意方向）
+### 5.1 P1 已完成（2026-12-02）
+
+- **題解控制**：`.sol-gate` 集中提示、顯示答案、顯示全部題解；移除重複的 `.step-next` 虛線卡，Enter 仍可揭下一步。面板顯示「已顯示 n / N 步」。
+- **卡片密度**：題數／分數合併成一個 chip，掌握度獨立一個；中英並列時 chip 只顯示中文主層，英文在 EN 模式顯示。每張課題／章節卡加 `.card-cta`（開始／繼續／重溫）。
+- **手機固定列**：`.sticky-action` 只在 ≤620px 出現，鏡像題目原本的提交按鈕 disabled 狀態，並提供下一題；桌面與列印隱藏，`body.has-sticky` 預留底部空間。
+
+### 5.2 介面（P2，未開始）
 
 1. 首頁加 **KPI stat tiles**（未完成題數／已掌握 %／已上線節數／待複習）
 2. **章節頁改兩欄**卡片
 3. 加 **inline SVG icon**（唔用 emoji）
-4. 每張卡右邊加 **CTA pill**
 
-做法建議：拆成 3–4 個獨立 commit，每個都可單獨 `git revert`；先出 PNG 畀老師睇才 push。
+做法建議：拆成 2–3 個獨立 commit，每個都可單獨 `git revert`；先出 PNG 畀老師睇才 push。
 
-### 5.2 其他
+### 5.3 其他
 
 - `C:\Code Buddy\S5A\site` 改名（一直被檔案鎖擋住，未做）—— 唔影響本站
 - 課題卡 meta 嘅英文行長、`.how-t`（已加 64ch 上限）等細節已完成
