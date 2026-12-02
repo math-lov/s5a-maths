@@ -127,6 +127,22 @@ ok(home.$$(".part-btn .mchips .mchip").length >= 3 &&
   /11 題/.test(home.$(".part-btn .mchips .mchip").textContent || ""),
   "題數／分數／掌握度改用細 chip 顯示（實際 " + home.$$(".part-btn .mchip").length + " 粒）");
 ok(!!home.$(".safety-note") && /沒有分數/.test(home.$(".safety-note").textContent), "有心理安全卡");
+const homeSafetyMore = home.$(".safety-note details");
+ok(!!homeSafetyMore && homeSafetyMore.open === false &&
+  /為甚麼要自己先做一次/.test((homeSafetyMore.querySelector("summary") || {}).textContent || ""),
+  "安全卡的完整說明收在預設收起的 details");
+const homeStart = boot("index.html", "");
+const startPanel = homeStart.$("#start-panel");
+ok(!!startPanel && /第 10 章/.test(startPanel.textContent) && /A1/.test(startPanel.textContent) &&
+  !!startPanel.querySelector(".btn-primary"),
+  "首頁有「接下來」入口，指出第一份卷與第一題");
+startPanel.querySelector(".btn-primary").click();
+ok(homeStart.ctx.window.__S5A_LAST_NAV === "quiz.html?c=ch10-test&p=1",
+  "首頁開始按鈕直接跳到第一題");
+const homeContinue = boot("index.html", "", JSON.stringify({ done: { "ch10-A1": true } }));
+const continuePanel = homeContinue.$("#start-panel");
+ok(/A2/.test(continuePanel.textContent) && /繼續這一題/.test(continuePanel.textContent),
+  "有進度時「接下來」跳到下一個未掌握題，並顯示繼續");
 ok(home.$$(".langbar button").length === 3, "語言切換有 3 個選項（中／EN／中英）");
 ok(home.lang() === "both", "預設語言是「中英」（雙語並列）");
 home.$$(".langbar button")[1].click();
@@ -146,6 +162,18 @@ ok(ov.$$("#pagenav .pg").length === total + 1,
   "分頁列 = 總覽 + " + total + " 題（實際 " + ov.$$("#pagenav .pg").length + "）");
 ok(ov.$$("#pagenav .pg-sec").length === 2, "分頁列有甲部／乙部兩個分隔");
 ok(/甲部/.test(ov.$("#pagenav .pg-sec").textContent), "第一個分隔寫「甲部」");
+const ovCurrent = ov.$("#pagenav .pg.current");
+ok(!!ovCurrent && ovCurrent.getAttribute("aria-current") === "page",
+  "分頁列當前頁有 aria-current=page");
+const ovJump = ov.$(".pagenav-jump select");
+ok(!!ovJump && ovJump.options.length === total + 1 && ovJump.value === "0",
+  "手機題號 select 有總覽＋全部題目，預設選中總覽");
+const ovJumpNav = boot("quiz.html", "?c=ch10-test&p=0");
+const ovJumpSel = ovJumpNav.$(".pagenav-jump select");
+ovJumpSel.value = "1";
+ovJumpSel.dispatchEvent(new ovJumpNav.ctx.window.Event("change", { bubbles: true }));
+ok(ovJumpNav.ctx.window.__S5A_LAST_NAV === "quiz.html?c=ch10-test&p=1",
+  "手機題號 select 可以直接跳到指定題目");
 ok(ov.$$("#quiz-body .btn").length >= total, "總覽有跳去各題的按鈕");
 ok(!!ov.$("#sol-toggle"), "有收起題解的按鈕");
 ok(!!ov.$(".mark-legend") && /method mark/.test(ov.$(".mark-legend").textContent),
@@ -476,6 +504,12 @@ const CH17 = CW_CHAPTERS.filter((c) => c.id === "ch17")[0] || {};
 const chPage = boot("chapter.html", "?ch=ch17");
 ok(!!chPage.$("#chapter-body"), "章節頁有內容區");
 ok(/第 17 章/.test((chPage.$("#chapter-name") || {}).textContent || ""), "章節頁顯示章名（第 17 章）");
+const chapterSummary = chPage.$("#chapter-body .chapter-summary");
+const chapterMore = chPage.$("#chapter-body .chapter-more");
+ok(!!chapterSummary && /第 17 章分三節/.test(chapterSummary.textContent) &&
+  !!chapterMore && chapterMore.tagName === "DETAILS" && chapterMore.open === false &&
+  /這一章怎樣溫習/.test((chapterMore.querySelector("summary") || {}).textContent || ""),
+  "章節頁只顯示首句摘要，完整簡介收在預設收起的 details");
 ok(chPage.$$("#chapter-body .part-btn").length === (CH17.sections || []).length,
   "章節頁列出 " + (CH17.sections || []).length + " 節（實際 " +
   chPage.$$("#chapter-body .part-btn").length + "）");
@@ -1686,6 +1720,11 @@ ok(/第 17 章 測驗檢討/.test((qOv.$("#quiz-name") || {}).textContent || "")
 ok(qOv.$$(".how-paper .how-row").length === Q_DATA.introSteps.length &&
   qOv.$$(".how-paper .how-row .l-en").length === Q_DATA.introSteps.length,
   "總覽頁以編號步驟列「點做這份卷」（" + Q_DATA.introSteps.length + " 步，中英齊全）");
+const qHow = qOv.$(".how-paper");
+ok(!!qHow && qHow.tagName === "DETAILS" && qHow.open === false &&
+  !!qHow.previousElementSibling && qHow.previousElementSibling.classList.contains("start-row") &&
+  !!qHow.previousElementSibling.querySelector(".btn-primary"),
+  "總覽頁的開始按鈕在用法之前，用法收在預設收起的 details");
 const qA1 = boot("quiz.html", "?c=ch17-quiz&p=1", null, "show");
 ok(!!qA1.$('.q-card[data-qid="ch17-quiz-A1"]') && qA1.$$(".opt").length === 4 &&
   qA1.$$(".sol-card .trap").length === 3,

@@ -1,6 +1,6 @@
 # 5A 數學溫習站 · 介面設計交接文件
 
-> 最近更新：2026-09-30（P0 換皮完成 → 再加一輪「中英並列可讀性」修正：雙語分段／標題層次／對比／箭頭與符號不重複／CSS 版本戳；P1 未開始）
+> 最近更新：2026-12-02（P0 首屏與導航：首頁「接下來」入口、章節／總覽說明收摺、題號列 pinned 總覽＋手機 select；P1 未開始）
 > 適用：任何改 `assets/style.css`／`assets/app.js`／三個 HTML 的工作
 > 相關：`docs/ADD-CONTENT-HANDOFF.md`（加題目內容）、`README.md`（整體流程）
 
@@ -178,6 +178,13 @@ $ch = "C:\Program Files\Google\Chrome\Application\chrome.exe"
 ---
 
 ## 5. 待辦（下一次接手先睇呢段）
+
+### 5.0 P0 已完成（2026-12-02）
+
+- **首頁**：hero 縮短；新增 `.start-panel`，用現有 `s5a-progress:v1` 找第一個未掌握題，提供「開始／繼續這一題」與「看全部課題」。其他網站連結移去頁尾；安全宣言改成精簡首行＋可展開的 `.safety-more`。
+- **章節頁**：`.chapter-summary` 只顯示 `intro` 第一句；完整簡介收在 `.chapter-more` 的 `<details>`，預設收起。
+- **測驗總覽**：`.start-row` 的節跳轉按鈕提前，第一個節用 `btn-primary`；`.how-paper` 改成預設收起的 `<details>`。
+- **題號列**：`.pagenav` 的「總覽」固定在 scroll track 外；`.pagenav-track` 只在有得捲的方向加漸變；手機改用 `.pagenav-jump select`，不再切半題號。當前頁有 `aria-current="page"`。
 
 ### 5.1 介面（P1，未開始，老師已同意方向）
 

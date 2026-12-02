@@ -53,6 +53,7 @@
     cardWarn: { zh: "常犯錯誤", en: "Common pitfall" },
     secA: { zh: "甲部", en: "Sec A" },
     secB: { zh: "乙部", en: "Sec B" },
+    secQ: { zh: "快測", en: "Quick check" },
     classwork: { zh: "課本練習", en: "Classwork" },
     comingSoon: { zh: "即將推出", en: "Coming soon" },
     qList: { zh: "題目一覽", en: "Question list" },
@@ -119,6 +120,14 @@
       en: "Some answers are off — fix them and submit again (the ones not yet correct stay open)."
     },
     paperHowTo: { zh: "點做這份卷", en: "How to work through this paper" },
+    startTitle: { zh: "接下來", en: "Next up" },
+    startStart: { zh: "開始第一題", en: "Start the first question" },
+    startContinue: { zh: "繼續這一題", en: "Continue this question" },
+    startBrowse: { zh: "看全部課題", en: "Browse all topics" },
+    startDone: { zh: "全部題目都已掌握", en: "Every question is mastered" },
+    startDoneNote: { zh: "可以隨時重溫任何一份卷。", en: "You can revisit any paper at any time." },
+    startDoneAction: { zh: "重溫測驗檢討", en: "Review a quiz" },
+    chapterMore: { zh: "這一章怎樣溫習", en: "How this chapter works" },
     /* 全班表現（part.classPerf ＋ 每題 q.classPerf）：總覽頁統計表與每題的 chips */
     classPerf: { zh: "全班表現", en: "Class performance" },
     perfCohort: { zh: "全班人數", en: "Students" },
@@ -410,6 +419,93 @@
     (part.qids || []).forEach(function (qid) { if (store.done[qid]) done++; });
     return Math.min(100, Math.round(done / total * 100));
   }
+
+  function masteredTotals() {
+    var done = 0, total = 0;
+    (INDEX.parts || []).forEach(function (p) {
+      (p.qids || []).forEach(function (qid) {
+        total++;
+        if (store.done[qid]) done++;
+      });
+    });
+    return { done: done, total: total };
+  }
+
+  /* 首頁「接下來」：按現有 localStorage 進度找第一個未掌握的題目。
+     不新增儲存欄位，也不用「上次到訪」之類無法追溯的狀態。 */
+  function nextLesson() {
+    var parts = INDEX.parts || [];
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i], qids = p.qids || [];
+      for (var j = 0; j < qids.length; j++) {
+        if (!store.done[qids[j]]) {
+          return { part: p, qid: qids[j], page: j + 1 };
+        }
+      }
+    }
+    return null;
+  }
+
+  function renderStartPanel() {
+    var host = qs("#start-panel");
+    if (!host) return;
+    var parts = INDEX.parts || [];
+    if (!parts.length) { host.style.display = "none"; return; }
+    host.innerHTML = "";
+    var next = nextLesson();
+    var totals = masteredTotals();
+    var copy = el("div", "start-copy");
+    var heading = el("h2", "start-heading");
+    heading.appendChild(pairSpan(next ? UI.startTitle : UI.startDone));
+    copy.appendChild(heading);
+
+    var actions = el("div", "start-actions");
+    if (next) {
+      var partLine = el("div", "start-part");
+      partLine.appendChild(pairSpan(next.part.title || next.part.unit || { zh: next.part.id, en: next.part.id }));
+      copy.appendChild(partLine);
+      var partQids = next.part.qids || [];
+      if (partQids.length) {
+        var partDone = 0;
+        partQids.forEach(function (qid) { if (store.done[qid]) partDone++; });
+        var code = next.qid.slice(next.qid.lastIndexOf("-") + 1);
+        var meta = el("div", "start-meta");
+        meta.appendChild(pairSpan({
+          zh: code + " · 已掌握 " + partDone + " / " + partQids.length + " 題",
+          en: code + " · " + partDone + " / " + partQids.length + " mastered"
+        }));
+        copy.appendChild(meta);
+      }
+      var start = el("button", "btn btn-primary");
+      setPair(start, totals.done ? UI.startContinue : UI.startStart);
+      start.onclick = function () {
+        go("quiz.html?c=" + encodeURIComponent(next.part.id) + "&p=" + next.page);
+      };
+      actions.appendChild(start);
+    } else {
+      var doneNote = el("div", "start-part");
+      doneNote.appendChild(pairSpan(UI.startDoneNote));
+      copy.appendChild(doneNote);
+      var review = el("button", "btn btn-primary");
+      setPair(review, UI.startDoneAction);
+      review.onclick = function () {
+        var firstQuiz = parts.filter(function (x) { return x.group !== "classwork"; })[0] || parts[0];
+        go("quiz.html?c=" + encodeURIComponent(firstQuiz.id) + "&p=0");
+      };
+      actions.appendChild(review);
+    }
+
+    var browse = el("button", "btn btn-ghost");
+    setPair(browse, UI.startBrowse);
+    browse.onclick = function () {
+      var target = qs("#parts");
+      if (target && target.scrollIntoView) target.scrollIntoView({ block: "start" });
+    };
+    actions.appendChild(browse);
+
+    host.appendChild(copy);
+    host.appendChild(actions);
+  }
   /* ── 課本練習（章 → 節；節數可加減，資料放在 site.json）────────────────── */
   function chapters() {
     var cw = (INDEX.site || {}).classwork || {};
@@ -445,6 +541,26 @@
     if (sec && sec.title && (sec.title.zh || sec.title.en)) return sec.title;
     return { zh: (sec && sec.id) || "", en: (sec && sec.id) || "" };
   }
+  /* 分頁列只放短標籤；完整標題留給總覽按鈕。 */
+  function secNavLabel(sec) {
+    if (!sec) return { zh: "", en: "" };
+    if (sec.short && (sec.short.zh || sec.short.en)) return sec.short;
+    if (sec.id === "A") return UI.secA;
+    if (sec.id === "B") return UI.secB;
+    if (sec.id === "Q") return UI.secQ;
+    return secLabel(sec);
+  }
+
+  /* 章節頁只顯示第一句摘要；完整說明收在 details，唔會一次過霸滿首屏。
+     英文用小數（17.1）唔會斷句：只有標點後面接空白或字尾才算句號。 */
+  function firstSentence(s) {
+    var text = String(s || "").trim();
+    if (!text) return "";
+    var zh = text.match(/^[\s\S]*?[。！？]/);
+    if (zh) return zh[0].trim();
+    var en = text.match(/^[\s\S]*?[.!?](?=\s|$)/);
+    return (en ? en[0] : text).trim();
+  }
 
   /* 狀態 class：100% = done、0% < x < 100% = doing、未開始就唔加
      （CSS 會用 .doing／.done 決定左側狀態色條與進度環的顏色） */
@@ -471,6 +587,7 @@
     if (!host) return;
     var bar = qs("#lang-slot");
     if (bar) bar.appendChild(langBar());
+    renderStartPanel();
 
     var quizParts = (INDEX.parts || []).filter(function (p) { return p.group !== "classwork"; });
     quizParts.forEach(function (part) {
@@ -770,7 +887,12 @@
     oc.appendChild(pairSpan(UI.classwork));
     head.appendChild(oc);
     card.appendChild(head);
-    if (ch.intro) card.appendChild(pair(ch.intro, "div", "bi"));
+    if (ch.intro) {
+      card.appendChild(pair({
+        zh: firstSentence(ch.intro.zh),
+        en: firstSentence(ch.intro.en)
+      }, "div", "bi chapter-summary"));
+    }
     var meta = el("div", "small muted");
     meta.style.marginTop = "10px";
     setPairLines(meta, {
@@ -779,6 +901,15 @@
         st.marks + " marks"
     });
     card.appendChild(meta);
+    if (ch.intro) {
+      var more = document.createElement("details");
+      more.className = "chapter-more";
+      var moreSum = document.createElement("summary");
+      moreSum.appendChild(pairSpan(UI.chapterMore));
+      more.appendChild(moreSum);
+      more.appendChild(pair(ch.intro, "div", "bi"));
+      card.appendChild(more);
+    }
     body.appendChild(card);
 
 
@@ -980,32 +1111,67 @@
       }
       setSolHidden(solHidden());
 
-      // 分頁列
+      // 分頁列：總覽固定在左，其餘題號在可捲動的 track 內
       var nav = qs("#pagenav");
       nav.innerHTML = "";
+      var track = el("div", "pagenav-track");
       pages.forEach(function (p, i) {
         if (p.kind === "q" && (i === 1 || pages[i - 1].sec !== p.sec)) {
           var secSpan = el("span", "pg-sec");
-          secSpan.appendChild(pairSpan(secLabel(p.sec)));
-          nav.appendChild(secSpan);
+          secSpan.appendChild(pairSpan(secNavLabel(p.sec)));
+          track.appendChild(secSpan);
         }
         var b = el("button", "pg" + (i === cur ? " current" : "") +
           (p.kind === "q" && store.done[p.q.id] ? " done" : ""));
+        if (i === cur) b.setAttribute("aria-current", "page");
         if (p.kind === "overview") b.appendChild(pairSpan(UI.overview));
         else b.textContent = p.q.code;
         b.title = p.kind === "overview" ? "測驗資料與用法"
           : ((p.q.stem && p.q.stem.en) || "").replace(/\$[^$]*\$/g, "").slice(0, 40);
         b.dataset.page = String(i);
         b.onclick = function () { gotoPage(id, i); };
-        nav.appendChild(b);
+        if (p.kind === "overview") nav.appendChild(b);
+        else track.appendChild(b);
       });
+      nav.appendChild(track);
+
+      function updateNavEdges() {
+        var max = track.scrollWidth - track.clientWidth;
+        nav.classList.toggle("nav-can-left", track.scrollLeft > 2);
+        nav.classList.toggle("nav-can-right", track.scrollLeft < max - 2);
+      }
+      track.addEventListener("scroll", updateNavEdges);
+
+      /* 手機：長卷的橫向題號列改為原生 select，唔會再把左右兩邊切半。 */
+      var jump = el("label", "pagenav-jump");
+      var jumpLabel = el("span", "pagenav-jump-label");
+      jumpLabel.appendChild(pairSpan({ zh: "跳至", en: "Jump to" }));
+      jump.appendChild(jumpLabel);
+      var jumpSelect = document.createElement("select");
+      jumpSelect.className = "pagenav-select";
+      jumpSelect.setAttribute("aria-label", "跳至題號 / Jump to question");
+      pages.forEach(function (p, i) {
+        var opt = document.createElement("option");
+        opt.value = String(i);
+        opt.textContent = p.kind === "overview" ? "總覽 / Overview" : p.q.code;
+        if (i === cur) opt.selected = true;
+        jumpSelect.appendChild(opt);
+      });
+      jumpSelect.onchange = function () { gotoPage(id, Number(jumpSelect.value)); };
+      jump.appendChild(jumpSelect);
+      if (nav.parentNode) nav.parentNode.appendChild(jump);
 
       renderPage(pages, cur, id, part);
       setProgress(qs("#quiz-progress"), part);
       var curBtn = qsa("#pagenav .pg")[cur];
       if (curBtn && typeof curBtn.scrollIntoView === "function") {
-        try { curBtn.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) {}
+        /* Keep the earliest nav item visible; only scroll far enough to reveal
+           the current question. Centring it would cut the overview / section
+           label off at the left edge. */
+        try { curBtn.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) {}
       }
+      updateNavEdges();
+      setTimeout(updateNavEdges, 0);
       applyLang();
     });
   }
@@ -1296,22 +1462,6 @@
       });
       card.appendChild(pair({ zh: "已檢討 " + reviewed + "/11 · 能獨立完成（自我確認）" + independent + "/11", en: "Reviewed " + reviewed + "/11 · Independent (self-confirmed) " + independent + "/11" }, "p", "bi review-status"));
     }
-    /* 引言太長會變成一大段：資料可以用 introSteps[] 拆成幾個編號步驟 */
-    if ((part.introSteps || []).length) {
-      var how = el("div", "how how-paper");
-      var hlab = el("div", "how-label");
-      hlab.appendChild(pairSpan(UI.paperHowTo));
-      how.appendChild(hlab);
-      part.introSteps.forEach(function (st, i) {
-        var row = el("div", "how-row");
-        row.appendChild(el("div", "how-n", String(i + 1)));
-        var tx = el("div", "how-t");
-        tx.appendChild(pairSpan(st));
-        row.appendChild(tx);
-        how.appendChild(row);
-      });
-      card.appendChild(how);
-    }
     var meta = part.meta || {};
     var ul = el("div", "small muted");
     ul.style.marginTop = "10px";
@@ -1324,14 +1474,17 @@
     setPairLines(legend, UI.markLegend);
     card.appendChild(legend);
 
-    var row = el("div", "row");
+    var row = el("div", "row start-row");
     row.style.marginTop = "12px";
-    (part.sections || []).forEach(function (sec) {
-      var b = el("button", "btn btn-sm btn-ghost");
+    row.setAttribute("role", "group");
+    row.setAttribute("aria-label", "開始這份卷 / Start this paper");
+    (part.sections || []).forEach(function (sec, i) {
+      var b = el("button", "btn btn-sm " + (i === 0 ? "btn-primary" : "btn-ghost"));
+      var lab = secNavLabel(sec);
       b.appendChild(pairSpan({
-        zh: ((sec.title || {}).zh || sec.id) + " · " + (sec.questions || []).length +
+        zh: (lab.zh || sec.id) + " · " + (sec.questions || []).length +
           " 題（" + sec.marks + " 分）",
-        en: ((sec.title || {}).en || sec.id) + " · " + (sec.questions || []).length +
+        en: (lab.en || sec.id) + " · " + (sec.questions || []).length +
           " questions (" + sec.marks + " marks)"
       }));
       b.onclick = function () {
@@ -1342,6 +1495,25 @@
       row.appendChild(b);
     });
     card.appendChild(row);
+
+    /* 用法收在開始按鈕之後：學生先見到「由哪裏開始」，需要時才展開做法。 */
+    if ((part.introSteps || []).length) {
+      var how = el("details", "how-paper");
+      var hlab = el("summary", "how-label");
+      hlab.appendChild(pairSpan(UI.paperHowTo));
+      how.appendChild(hlab);
+      var howBody = el("div", "how");
+      part.introSteps.forEach(function (st, i) {
+        var howRow = el("div", "how-row");
+        howRow.appendChild(el("div", "how-n", String(i + 1)));
+        var tx = el("div", "how-t");
+        tx.appendChild(pairSpan(st));
+        howRow.appendChild(tx);
+        howBody.appendChild(howRow);
+      });
+      how.appendChild(howBody);
+      card.appendChild(how);
+    }
     body.appendChild(card);
 
     if (part.classPerf) body.appendChild(classPerfCard(part, pages, id));
