@@ -1,0 +1,3898 @@
+{
+ "id": "ch11-quiz",
+ "title": {
+  "zh": "第 11 章 測驗檢討（Quiz 4）",
+  "en": "Chapter 11 Quiz 4 Review"
+ },
+ "intro": {
+  "zh": "這份測驗卷面 28 分：甲部 4 題多項選擇題（8 分）、乙部 4 條長題目（20 分），另有一題 3 分加分題。",
+  "en": "This chapter test is out of 28 marks: four multiple-choice questions in Section A (8 marks) and four conventional questions in Section B (20 marks), plus a 3-mark bonus question."
+ },
+ "introSteps": [
+  {
+   "zh": "先看原題英文與同步幾何圖，在紙上試做後再按「提交答案」核對；長題可直接在輸入格填寫數值。",
+   "en": "Read the English question alongside the figure, work it out on paper, and press Submit to check your answer. Conventional questions have input boxes for numerical answers."
+  },
+  {
+   "zh": "站內編號 A1–A4、B1–B4 與 Bonus 對應原卷第 1–4 題、第 5–8 題及加分題第 9 題，每題一頁。",
+   "en": "Site codes A1–A4, B1–B4 and Bonus correspond to Questions 1–4, 5–8 and the bonus Question 9 on the paper, with one question per page."
+  },
+  {
+   "zh": "點擊圖解的「下一步」可逐拍高亮所用角、輔助線及課本定理簡寫；「上一步」及「重播」可隨時倒帶。",
+   "en": "Press Next step on the figure to highlight each angle, construction line and textbook reason abbreviation one move at a time, and use Back or Restart whenever needed."
+  },
+  {
+   "zh": "題解中英對照，附官方評分的 (1M) 方法分與 (1A) 答案分；部分題目亦於原卷評分參考的排印筆誤處作出修正並附備註。",
+   "en": "Worked solutions are bilingual and show the official (1M) method and (1A) accuracy marks, with minor typographical slips in the original marking scheme corrected."
+  }
+ ],
+ "cards": [
+  {
+   "id": "ch11-quiz-c01",
+   "topic": "ch11-quiz",
+   "title": {
+    "zh": "重點回顧一：弦距、等弦與弧長比例",
+    "en": "Key Review 1: Chord Distance, Equal Chords and Arc Ratios"
+   },
+   "body": {
+    "zh": "- 圓心到弦的垂線會平分該弦，常用於連半徑及畢氏定理求未知長度。\n- 同圓中兩條等弦與圓心等距，且所對的圓心角及圓周角均相等。\n- 若在同一圓內給出兩段弧的比例，先把已知弧長按比例分成對應的圓心角或圓周角：{{math:0}}",
+    "en": "- A perpendicular from the centre bisects the chord, which pairs directly with radii and Pythagoras' theorem.\n- Equal chords in the same circle are equidistant from the centre and subtend equal central and circumference angles.\n- When arc ratios are given on the same circle, split the total angle in the same ratio: {{math:0}}"
+   },
+   "math": [
+    "\\overset{\\frown}{AB} : \\overset{\\frown}{BC} = m : n \\implies \\angle AOB : \\angle BOC = m : n"
+   ],
+   "warn": {
+    "zh": "遇到 $\\overset{\\frown}{DC} : \\overset{\\frown}{AD} = 1 : 5$ 時，若已知的是整段 $\\angle AOC$，比例的分母是 $1 + 5 = 6$，不要誤寫成 $\\frac{5}{1}$ 或 $\\frac{1}{5}$。",
+    "en": "When a ratio such as arc DC : arc AD = 1 : 5 is given and you know the combined angle AOC, the total parts are 1 + 5 = 6 rather than 5."
+   },
+   "vocab": [
+    {
+     "zh": "與圓心等距",
+     "en": "Equidistant from centre"
+    },
+    {
+     "zh": "弧長比例",
+     "en": "Arc ratio"
+    },
+    {
+     "zh": "垂直平分弦",
+     "en": "Perpendicular bisects chord"
+    }
+   ],
+   "demo": {
+    "type": "circle",
+    "caption": {
+     "zh": "按下一步看等弦 $AB = AC$ 如何由 $OM = ON$ 推出全等直角三角形。",
+     "en": "Press Next step to see how equal chords AB = AC lead to OM = ON and congruent right triangles."
+    },
+    "opts": {
+     "anim": {
+      "points": {
+       "O": {
+        "centre": true,
+        "labelOffset": [
+         -4,
+         16
+        ]
+       },
+       "A": {
+        "at": 180
+       },
+       "D": {
+        "at": 0
+       },
+       "B": {
+        "at": 64
+       },
+       "C": {
+        "at": 296
+       },
+       "M": {
+        "between": [
+         "A",
+         "B",
+         0.5
+        ],
+        "labelOffset": [
+         -10,
+         -10
+        ]
+       },
+       "N": {
+        "between": [
+         "A",
+         "C",
+         0.5
+        ],
+        "labelOffset": [
+         -10,
+         14
+        ]
+       }
+      },
+      "segments": [
+       [
+        "A",
+        "D"
+       ],
+       [
+        "A",
+        "B"
+       ],
+       [
+        "A",
+        "C"
+       ],
+       [
+        "O",
+        "M"
+       ],
+       [
+        "O",
+        "N"
+       ]
+      ],
+      "givens": {
+       "arcs": [
+        [
+         "M",
+         "O",
+         "A",
+         "90°",
+         "given",
+         22,
+         "sq"
+        ],
+        [
+         "N",
+         "O",
+         "A",
+         "90°",
+         "given",
+         22,
+         "sq"
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "zh": "等弦與圓心等距：$OM = ON$。",
+        "en": "Equal chords are equidistant from the centre: $OM = ON$.",
+        "mathLines": [
+         "OM = ON"
+        ],
+        "ref": "(equal chords, equidistant from centre)",
+        "ticks": [
+         [
+          "O",
+          "M",
+          1
+         ],
+         [
+          "O",
+          "N",
+          1
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "M",
+         "N"
+        ]
+       },
+       {
+        "zh": "以 RHS 證兩直角三角形全等，得對應角相等：$\\triangle OMA \\cong \\triangle ONA\\quad \\angle OAM = \\angle OAN$。",
+        "en": "Use RHS to prove the right triangles congruent so their corresponding angles match: $\\triangle OMA \\cong \\triangle ONA\\quad \\angle OAM = \\angle OAN$.",
+        "mathLines": [
+         "\\triangle OMA \\cong \\triangle ONA",
+         "\\angle OAM = \\angle OAN"
+        ],
+        "ref": "(RHS); (corr. ∠s, ≅ △s)",
+        "polygons": [
+         [
+          "O",
+          "M",
+          "A"
+         ],
+         [
+          "O",
+          "N",
+          "A"
+         ]
+        ],
+        "arcs": [
+         [
+          "A",
+          "O",
+          "M",
+          "32°",
+          "claim",
+          34
+         ],
+         [
+          "A",
+          "O",
+          "C",
+          "32°",
+          "given",
+          34
+         ]
+        ],
+        "ticks": [
+         [
+          "O",
+          "M",
+          1
+         ],
+         [
+          "O",
+          "N",
+          1
+         ]
+        ],
+        "final": true,
+        "clearGoal": true,
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "M",
+         "N"
+        ],
+        "answer": "∠OAM = ∠OAN"
+       }
+      ],
+      "layout": "side-by-side",
+      "readable": true,
+      "hideSolvedGoals": true,
+      "r": 130,
+      "cx": 210,
+      "cy": 205,
+      "intro": {
+       "zh": "已知等弦 AB = AC 及兩條垂線，按下一步跟隨證明流程。",
+       "en": "Given equal chords AB = AC and two perpendiculars, follow the proof step by step."
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "ch11-quiz-c02",
+   "topic": "ch11-quiz",
+   "title": {
+    "zh": "重點回顧二：證四點共圓後再求角",
+    "en": "Key Review 2: Proving Concyclicity Before Finding Angles"
+   },
+   "body": {
+    "zh": "- 題目未說明四點在圓上時，必須先用逆定理證明共圓，之後才可使用同弓形圓周角或對角互補。\n- 在 B4 與 Bonus 中，同側兩點對同一底邊張出相等的角，即可證四點共圓：{{math:0}}\n- 證明四點共圓後，把焦點轉移到另一對站在同一弦上的圓周角，便可直接求得目標角度。",
+    "en": "- When a circle is not given, establish concyclicity with a converse test before applying cyclic-quadrilateral properties.\n- In both B4 and the Bonus question, equal angles subtended on the same side of a segment prove concyclicity: {{math:0}}\n- Once the four points are concyclic, switch to another pair of angles standing on a common chord to find the target angle."
+   },
+   "math": [
+    "\\angle ADB = \\angle ACB \\implies A, B, C, D \\text{ are concyclic}"
+   ],
+   "warn": {
+    "zh": "證出四點共圓之前，不可先寫「同弓形內的圓周角」；寫理由時也要區分逆定理 `(converse of ∠s in the same segment)` 與正向性質 `(∠s in the same segment)`。",
+    "en": "Do not cite angles in the same segment before concyclicity is proved, and distinguish the converse test from the forward theorem in your written reasons."
+   },
+   "vocab": [
+    {
+     "zh": "四點共圓",
+     "en": "Concyclic points"
+    },
+    {
+     "zh": "同弓形內角逆定理",
+     "en": "Converse of same-segment angles"
+    }
+   ],
+   "demo": {
+    "type": "circle",
+    "caption": {
+     "zh": "按下一步看如何先證共圓，再用同弓形圓周角轉移角度。",
+     "en": "Press Next step to see concyclicity proved first, then angles transferred in the same segment."
+    },
+    "opts": {
+     "anim": {
+      "circle": false,
+      "points": {
+       "O": {
+        "centre": true,
+        "hidden": true
+       },
+       "A": {
+        "at": 130
+       },
+       "D": {
+        "at": 64
+       },
+       "C": {
+        "at": 348
+       },
+       "B": {
+        "at": 204
+       },
+       "K": {
+        "cross": [
+         "A",
+         "C",
+         "B",
+         "D"
+        ],
+        "labelOffset": [
+         0,
+         18
+        ]
+       }
+      },
+      "segments": [
+       [
+        "A",
+        "B"
+       ],
+       [
+        "B",
+        "C"
+       ],
+       [
+        "C",
+        "D"
+       ],
+       [
+        "D",
+        "A"
+       ],
+       [
+        "A",
+        "C"
+       ],
+       [
+        "B",
+        "D"
+       ]
+      ],
+      "givens": {
+       "arcs": [
+        [
+         "D",
+         "A",
+         "K",
+         "37°",
+         "given",
+         34
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "zh": "先找出 ∠ACB = 37°，與 ∠ADB 相等，證得四點共圓：$\\angle ADB = \\angle ACB = 37^\\circ$。",
+        "en": "First establish that ∠ACB = 37° matches ∠ADB, proving concyclicity: $\\angle ADB = \\angle ACB = 37^\\circ$.",
+        "mathLines": [
+         "\\angle ADB = \\angle ACB = 37^\\circ"
+        ],
+        "ref": "(converse of ∠s in the same segment)",
+        "polygons": [
+         [
+          "A",
+          "B",
+          "C",
+          "D"
+         ]
+        ],
+        "arcs": [
+         [
+          "C",
+          "B",
+          "A",
+          "37°",
+          "claim",
+          52
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "K"
+        ]
+       },
+       {
+        "zh": "共圓成立後，站在同一弦 AD 上的角便相等：$\\angle ABD = \\angle ACD = 33^\\circ$。",
+        "en": "Once the four points are concyclic, angles standing on chord AD are equal: $\\angle ABD = \\angle ACD = 33^\\circ$.",
+        "mathLines": [
+         "\\angle ABD = \\angle ACD = 33^\\circ"
+        ],
+        "ref": "(∠s in the same segment)",
+        "arcs": [
+         [
+          "B",
+          "A",
+          "D",
+          "33°",
+          "claim",
+          36
+         ],
+         [
+          "C",
+          "D",
+          "K",
+          "33°",
+          "given",
+          42
+         ]
+        ],
+        "final": true,
+        "clearGoal": true,
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "K"
+        ],
+        "answer": "∠ABD = 33°"
+       }
+      ],
+      "layout": "side-by-side",
+      "readable": true,
+      "hideSolvedGoals": true,
+      "r": 145,
+      "cx": 205,
+      "cy": 240,
+      "intro": {
+       "zh": "沒有畫出圓之前，先檢查同側對著同一線段的兩隻角是否相等。",
+       "en": "Without a drawn circle, check whether two angles on the same side of a chord are equal."
+      }
+     }
+    }
+   }
+  }
+ ],
+ "sections": [
+  {
+   "id": "A",
+   "title": {
+    "zh": "甲部 · 多項選擇題",
+    "en": "Section A · Multiple choice"
+   },
+   "marks": 8,
+   "questions": [
+    {
+     "id": "ch11-quiz-A1",
+     "code": "A1",
+     "type": "mc",
+     "marks": 2,
+     "difficulty": 1,
+     "stem": {
+      "en": "In the figure, $AD$ is a diameter of the circle. $AMB$ and $ANC$ are straight lines, and $AB = AC$. $OM \\perp AB$, $ON \\perp AC$ and $\\angle OAN = 32^\\circ$. Find $x$.",
+      "zh": "圖中，$AD$ 是圓的直徑。$AMB$ 和 $ANC$ 均為直線，且 $AB = AC$。$OM \\perp AB$、$ON \\perp AC$ 及 $\\angle OAN = 32^\\circ$。求 $x$。（原卷第 1 題）"
+     },
+     "keywords": [
+      {
+       "en": "AD is a diameter",
+       "zh": "$AD$ 是直徑（$A, O, D$ 共線）"
+      },
+      {
+       "en": "AB = AC",
+       "zh": "等弦與圓心等距（$OM = ON$）"
+      },
+      {
+       "en": "OM ⊥ AB, ON ⊥ AC",
+       "zh": "$OM \\perp AB$、$ON \\perp AC$（直角 $90^\\circ$）"
+      }
+     ],
+     "options": {
+      "A": "$102^\\circ$",
+      "B": "$112^\\circ$",
+      "C": "$122^\\circ$",
+      "D": "$148^\\circ$"
+     },
+     "answer": "C",
+     "answers": [
+      {
+       "math": "x = 122^\\circ",
+       "note": {
+        "zh": "即選項 C",
+        "en": "Option C"
+       }
+      }
+     ],
+     "anim": {
+      "points": {
+       "O": {
+        "centre": true,
+        "labelOffset": [
+         -4,
+         16
+        ]
+       },
+       "A": {
+        "at": 180
+       },
+       "D": {
+        "at": 0
+       },
+       "B": {
+        "at": 64
+       },
+       "C": {
+        "at": 296
+       },
+       "M": {
+        "between": [
+         "A",
+         "B",
+         0.5
+        ],
+        "labelOffset": [
+         -10,
+         -10
+        ]
+       },
+       "N": {
+        "between": [
+         "A",
+         "C",
+         0.5
+        ],
+        "labelOffset": [
+         -10,
+         14
+        ]
+       }
+      },
+      "segments": [
+       [
+        "A",
+        "D"
+       ],
+       [
+        "A",
+        "B"
+       ],
+       [
+        "A",
+        "C"
+       ],
+       [
+        "O",
+        "M"
+       ],
+       [
+        "O",
+        "N"
+       ]
+      ],
+      "givens": {
+       "arcs": [
+        [
+         "A",
+         "O",
+         "C",
+         "32°",
+         "given",
+         34
+        ],
+        [
+         "M",
+         "O",
+         "A",
+         "90°",
+         "given",
+         22,
+         "sq"
+        ],
+        [
+         "N",
+         "O",
+         "A",
+         "90°",
+         "given",
+         22,
+         "sq"
+        ]
+       ]
+      },
+      "goal": [
+       [
+        "O",
+        "M",
+        "D",
+        "x",
+        "goal",
+        26
+       ]
+      ],
+      "steps": [
+       {
+        "zh": "由於 AB = AC、OM ⊥ AB 且 ON ⊥ AC，兩條等弦與圓心的距離相等：$OM = ON$。",
+        "en": "Because AB = AC, OM ⊥ AB and ON ⊥ AC, the equal chords are equidistant from the centre: $OM = ON$.",
+        "mathLines": [
+         "OM = ON"
+        ],
+        "ref": "(equal chords, equidistant from centre)",
+        "ticks": [
+         [
+          "O",
+          "M",
+          1
+         ],
+         [
+          "O",
+          "N",
+          1
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "M",
+         "N"
+        ]
+       },
+       {
+        "zh": "在 △OMA 與 △ONA 中，∠OMA = ∠ONA = 90°、AO 為公共邊且 OM = ON，由 RHS 證全等得對應角相等：$\\triangle OMA \\cong \\triangle ONA\\quad \\angle OAM = \\angle OAN = 32^\\circ$。",
+        "en": "In triangles OMA and ONA, ∠OMA = ∠ONA = 90°, AO is common and OM = ON, so RHS congruence gives equal corresponding angles: $\\triangle OMA \\cong \\triangle ONA\\quad \\angle OAM = \\angle OAN = 32^\\circ$.",
+        "mathLines": [
+         "\\triangle OMA \\cong \\triangle ONA",
+         "\\angle OAM = \\angle OAN = 32^\\circ"
+        ],
+        "ref": "(RHS); (corr. ∠s, ≅ △s)",
+        "polygons": [
+         [
+          "O",
+          "M",
+          "A"
+         ],
+         [
+          "O",
+          "N",
+          "A"
+         ]
+        ],
+        "arcs": [
+         [
+          "A",
+          "O",
+          "M",
+          "32°",
+          "claim",
+          34
+         ]
+        ],
+        "ticks": [
+         [
+          "O",
+          "M",
+          1
+         ],
+         [
+          "O",
+          "N",
+          1
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "M",
+         "N"
+        ]
+       },
+       {
+        "zh": "AD 為直線，所以 ∠MOD 是 △OMA 的外角：$x = \\angle OAM + \\angle OMA\\quad = 32^\\circ + 90^\\circ = 122^\\circ$。",
+        "en": "Since AD is a straight line, angle MOD is an exterior angle of triangle OMA: $x = \\angle OAM + \\angle OMA\\quad = 32^\\circ + 90^\\circ = 122^\\circ$.",
+        "mathLines": [
+         "x = \\angle OAM + \\angle OMA",
+         "= 32^\\circ + 90^\\circ = 122^\\circ"
+        ],
+        "ref": "(ext. ∠ of △)",
+        "polygons": [
+         [
+          "O",
+          "M",
+          "A"
+         ]
+        ],
+        "arcs": [
+         [
+          "A",
+          "O",
+          "M",
+          "32°",
+          "claim",
+          34
+         ],
+         [
+          "O",
+          "M",
+          "D",
+          "122°",
+          "claim",
+          26
+         ]
+        ],
+        "final": true,
+        "clearGoal": true,
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "M",
+         "N"
+        ],
+        "answer": "x = 122°"
+       }
+      ],
+      "layout": "side-by-side",
+      "readable": true,
+      "hideSolvedGoals": true,
+      "r": 140,
+      "cx": 210,
+      "cy": 205,
+      "intro": {
+       "zh": "先看已知的垂直記號與 32°，按下一步逐步推出 x。",
+       "en": "Note the right-angle marks and the 32° angle, then step through the reasoning to find x."
+      }
+     },
+     "solution": {
+      "steps": [
+       {
+        "title": {
+         "zh": "第 1 步 · 等弦與圓心等距",
+         "en": "Step 1 · Equal chords are equidistant from the centre"
+        },
+        "math": "AB = AC,\\; OM \\perp AB,\\; ON \\perp AC \\implies OM = ON",
+        "zh": "因為 $AB = AC$，而且 $OM \\perp AB$、$ON \\perp AC$，所以兩條等弦與圓心 $O$ 的距離相等，即 $OM = ON$。",
+        "en": "Since AB = AC with OM perpendicular to AB and ON perpendicular to AC, the two equal chords are at the same distance from O, giving OM = ON."
+       },
+       {
+        "title": {
+         "zh": "第 2 步 · 證直角三角形全等，得 $\\angle OAM = 32^\\circ$",
+         "en": "Step 2 · Prove congruence to find angle OAM"
+        },
+        "math": "\\triangle OMA \\cong \\triangle ONA \\; (\\text{RHS}) \\implies \\angle OAM = \\angle OAN = 32^\\circ",
+        "zh": "在 $\\triangle OMA$ 和 $\\triangle ONA$ 中，$\\angle OMA = \\angle ONA = 90^\\circ$、$AO = AO$（公共邊）、$OM = ON$（已證），因此 $\\triangle OMA \\cong \\triangle ONA$（RHS），對應角 $\\angle OAM = \\angle OAN = 32^\\circ$。",
+        "en": "In triangles OMA and ONA, both angles at M and N are 90°, AO is a common hypotenuse and OM = ON. By RHS they are congruent, so angle OAM = angle OAN = 32°."
+       },
+       {
+        "title": {
+         "zh": "第 3 步 · 用外角求 $x$",
+         "en": "Step 3 · Use the exterior angle to find x"
+        },
+        "math": "x = \\angle OAM + \\angle OMA = 32^\\circ + 90^\\circ = 122^\\circ",
+        "zh": "由於 $AD$ 是直徑（直線），$\\angle MOD$ 是 $\\triangle OMA$ 的外角，等於兩內對角之和：$x = 32^\\circ + 90^\\circ = 122^\\circ$，選 C。",
+        "en": "Because AD is a straight line, angle MOD is the exterior angle of triangle OMA, so x = 32° + 90° = 122°. The answer is C.",
+        "highlight": [
+         "122^\\circ"
+        ]
+       }
+      ],
+      "traps": [
+       {
+        "opt": "A",
+        "zh": "A（$102^\\circ$）通常來自把直線 $180^\\circ$ 或 $90^\\circ + 32^\\circ$ 算錯成 $102^\\circ$；正確加法為 $90^\\circ + 32^\\circ = 122^\\circ$。",
+        "en": "Option A (102°) comes from an arithmetic slip in 90° + 32° or in subtracting from 180°; the sum 90° + 32° is 122°."
+       },
+       {
+        "opt": "B",
+        "zh": "B（$112^\\circ$）多是先計 $\\angle AOM = 90^\\circ - 32^\\circ = 58^\\circ$ 時錯寫成 $68^\\circ$，再用 $180^\\circ - 68^\\circ = 112^\\circ$。",
+        "en": "Option B (112°) arises if angle AOM = 90° − 32° = 58° is miswritten as 68°, giving 180° − 68° = 112° instead of 180° − 58° = 122°."
+       },
+       {
+        "opt": "D",
+        "zh": "D（$148^\\circ$）直接用 $180^\\circ - 32^\\circ = 148^\\circ$，誤把 $\\angle OAM = 32^\\circ$ 當作 $\\angle AOM$。",
+        "en": "Option D (148°) computes 180° − 32° directly, mistaking angle OAM for angle AOM."
+       }
+      ],
+      "tip": {
+       "zh": "由「等弦」加上「垂直於弦」先得出「弦距相等」，再用 RHS 轉到角相等；求 $x$ 時認清它是 $\\triangle OMA$ 的外角最直接。",
+       "en": "Combine equal chords with perpendiculars to get equal distances from the centre, then use RHS to transfer the angle; taking x as the exterior angle of triangle OMA avoids extra steps."
+      },
+      "alt": [
+       {
+        "name": {
+         "zh": "用三角形內角和與直線鄰角",
+         "en": "Triangle angle sum and adjacent angles on a straight line"
+        },
+        "zh": "證得 $\\angle OAM = 32^\\circ$ 後，在 $\\triangle OMA$ 內先求 $\\angle AOM = 180^\\circ - 90^\\circ - 32^\\circ = 58^\\circ$，再由直徑 $AOD$ 上的鄰角互補得 $x = 180^\\circ - 58^\\circ = 122^\\circ$。",
+        "en": "After finding angle OAM = 32°, use the angle sum of triangle OMA to get angle AOM = 58°, then subtract from 180° along the diameter AD to obtain x = 180° − 58° = 122°."
+       }
+      ]
+     }
+    },
+    {
+     "id": "ch11-quiz-A2",
+     "code": "A2",
+     "type": "mc",
+     "marks": 2,
+     "difficulty": 2,
+     "stem": {
+      "en": "In the figure, $PQRS$ is a circle. $PQ$ produced and $SR$ produced meet at the point $T$. It is given that $PR = RT$, $\\angle RPS = 50^\\circ$ and $\\angle PTS = 25^\\circ$. Find $\\angle PSQ$.",
+      "zh": "圖中，$PQRS$ 是一個圓。$PQ$ 的延長線與 $SR$ 的延長線相交於點 $T$。已知 $PR = RT$、$\\angle RPS = 50^\\circ$ 及 $\\angle PTS = 25^\\circ$。求 $\\angle PSQ$。（原卷第 2 題）"
+     },
+     "keywords": [
+      {
+       "en": "PQ produced and SR produced",
+       "zh": "延長 $PQ$ 和 $SR$ 交於 $T$（$P, Q, T$ 與 $S, R, T$ 共線）"
+      },
+      {
+       "en": "PR = RT",
+       "zh": "$\\triangle PRT$ 是等腰三角形（底角相等）"
+      },
+      {
+       "en": "∠s in the same segment",
+       "zh": "同弓形內的圓周角相等"
+      }
+     ],
+     "options": {
+      "A": "$25^\\circ$",
+      "B": "$55^\\circ$",
+      "C": "$80^\\circ$",
+      "D": "$105^\\circ$"
+     },
+     "answer": "B",
+     "answers": [
+      {
+       "math": "\\angle PSQ = 55^\\circ",
+       "note": {
+        "zh": "即選項 B",
+        "en": "Option B"
+       }
+      }
+     ],
+     "anim": {
+      "points": {
+       "O": {
+        "centre": true,
+        "hidden": true
+       },
+       "P": {
+        "at": 220
+       },
+       "S": {
+        "at": 320
+       },
+       "R": {
+        "at": 60
+       },
+       "Q": {
+        "at": 110
+       },
+       "T": {
+        "cross": [
+         "P",
+         "Q",
+         "S",
+         "R"
+        ]
+       }
+      },
+      "segments": [
+       [
+        "P",
+        "T"
+       ],
+       [
+        "S",
+        "T"
+       ],
+       [
+        "P",
+        "R"
+       ],
+       [
+        "P",
+        "S"
+       ],
+       [
+        "Q",
+        "S"
+       ]
+      ],
+      "givens": {
+       "arcs": [
+        [
+         "P",
+         "R",
+         "S",
+         "50°",
+         "given",
+         28
+        ],
+        [
+         "T",
+         "P",
+         "S",
+         "25°",
+         "given",
+         30
+        ]
+       ],
+       "ticks": [
+        [
+         "P",
+         "R",
+         1
+        ],
+        [
+         "R",
+         "T",
+         1
+        ]
+       ]
+      },
+      "goal": [
+       [
+        "S",
+        "P",
+        "Q",
+        "?",
+        "goal",
+        28
+       ]
+      ],
+      "steps": [
+       {
+        "zh": "在等腰 △PRT 中，PR = RT，兩隻底角相等：$\\angle RPQ = \\angle RTP = 25^\\circ$。",
+        "en": "In isosceles triangle PRT, PR = RT gives equal base angles: $\\angle RPQ = \\angle RTP = 25^\\circ$.",
+        "mathLines": [
+         "\\angle RPQ = \\angle RTP = 25^\\circ"
+        ],
+        "ref": "(base ∠s, isos. △)",
+        "polygons": [
+         [
+          "P",
+          "R",
+          "T"
+         ]
+        ],
+        "arcs": [
+         [
+          "P",
+          "Q",
+          "R",
+          "25°",
+          "claim",
+          44
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "P",
+         "Q",
+         "R",
+         "S",
+         "T"
+        ]
+       },
+       {
+        "zh": "利用 △PRT 的外角，求得 ∠PRS：$\\angle PRS = 25^\\circ + 25^\\circ = 50^\\circ$。",
+        "en": "Use the exterior angle of triangle PRT to find angle PRS: $\\angle PRS = 25^\\circ + 25^\\circ = 50^\\circ$.",
+        "mathLines": [
+         "\\angle PRS = 25^\\circ + 25^\\circ = 50^\\circ"
+        ],
+        "ref": "(ext. ∠ of △)",
+        "polygons": [
+         [
+          "P",
+          "R",
+          "T"
+         ]
+        ],
+        "arcs": [
+         [
+          "R",
+          "P",
+          "S",
+          "50°",
+          "claim",
+          22
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "P",
+         "Q",
+         "R",
+         "S",
+         "T"
+        ]
+       },
+       {
+        "zh": "∠PQS 與 ∠PRS 站在同一條弦 PS 上，故兩角相等：$\\angle PQS = \\angle PRS = 50^\\circ$。",
+        "en": "Angles PQS and PRS stand on the same chord PS, so they are equal: $\\angle PQS = \\angle PRS = 50^\\circ$.",
+        "mathLines": [
+         "\\angle PQS = \\angle PRS = 50^\\circ"
+        ],
+        "ref": "(∠s in the same segment)",
+        "arcs": [
+         [
+          "R",
+          "P",
+          "S",
+          "50°",
+          "claim",
+          22
+         ],
+         [
+          "Q",
+          "P",
+          "S",
+          "50°",
+          "claim",
+          22
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "P",
+         "Q",
+         "R",
+         "S",
+         "T"
+        ]
+       },
+       {
+        "zh": "最後在 △PQS 用三角形內角和計出 ∠PSQ：$\\angle PSQ = 180^\\circ - 50^\\circ - 50^\\circ - 25^\\circ\\quad = 55^\\circ$。",
+        "en": "Finally use the angle sum of triangle PQS to calculate angle PSQ: $\\angle PSQ = 180^\\circ - 50^\\circ - 50^\\circ - 25^\\circ\\quad = 55^\\circ$.",
+        "mathLines": [
+         "\\angle PSQ = 180^\\circ - 50^\\circ - 50^\\circ - 25^\\circ",
+         "= 55^\\circ"
+        ],
+        "ref": "(∠ sum of △)",
+        "polygons": [
+         [
+          "P",
+          "Q",
+          "S"
+         ]
+        ],
+        "arcs": [
+         [
+          "Q",
+          "P",
+          "S",
+          "50°",
+          "claim",
+          22
+         ],
+         [
+          "P",
+          "Q",
+          "R",
+          "25°",
+          "claim",
+          44
+         ],
+         [
+          "S",
+          "P",
+          "Q",
+          "55°",
+          "claim",
+          28
+         ]
+        ],
+        "final": true,
+        "clearGoal": true,
+        "clearAngle": [
+         "O",
+         "P",
+         "Q",
+         "R",
+         "S",
+         "T"
+        ],
+        "answer": "∠PSQ = 55°"
+       }
+      ],
+      "layout": "side-by-side",
+      "readable": true,
+      "hideSolvedGoals": true,
+      "r": 82,
+      "cx": 210,
+      "cy": 280,
+      "intro": {
+       "zh": "從圓外三角形 PRT 開始，先算出 ∠RPQ 與 ∠PRS，再把角度轉入圓內。",
+       "en": "Start outside the circle in triangle PRT to find angles RPQ and PRS, then transfer into the circle."
+      }
+     },
+     "solution": {
+      "steps": [
+       {
+        "title": {
+         "zh": "第 1 步 · 等腰三角形底角相等",
+         "en": "Step 1 · Base angles of the isosceles triangle"
+        },
+        "math": "PR = RT \\implies \\angle RPQ = \\angle RTP = 25^\\circ",
+        "zh": "因為 $PR = RT$，且 $P, Q, T$ 共線，所以等腰 $\\triangle PRT$ 的底角相等：$\\angle RPQ = \\angle RTP = 25^\\circ$。",
+        "en": "Since PR = RT and P, Q, T are collinear, the base angles of isosceles triangle PRT are equal, giving angle RPQ = angle RTP = 25°."
+       },
+       {
+        "title": {
+         "zh": "第 2 步 · 求外角 $\\angle PRS$",
+         "en": "Step 2 · Find exterior angle PRS"
+        },
+        "math": "\\angle PRS = \\angle RPQ + \\angle RTP = 25^\\circ + 25^\\circ = 50^\\circ",
+        "zh": "由於 $S, R, T$ 共線，$\\angle PRS$ 是 $\\triangle PRT$ 的外角（外角性質），因此 $\\angle PRS = 25^\\circ + 25^\\circ = 50^\\circ$。",
+        "en": "Because S, R, T are collinear, angle PRS is an exterior angle of triangle PRT, so angle PRS = 25° + 25° = 50°."
+       },
+       {
+        "title": {
+         "zh": "第 3 步 · 同弓形圓周角轉移至 $\\angle PQS$",
+         "en": "Step 3 · Transfer angle PRS to angle PQS"
+        },
+        "math": "\\angle PQS = \\angle PRS = 50^\\circ",
+        "zh": "$\\angle PQS$ 與 $\\angle PRS$ 同對弦 $PS$，由同弓形內的圓周角相等，得 $\\angle PQS = 50^\\circ$。",
+        "en": "Both angle PQS and angle PRS stand on chord PS, so by angles in the same segment, angle PQS = 50°."
+       },
+       {
+        "title": {
+         "zh": "第 4 步 · 在 $\\triangle PQS$ 內求 $\\angle PSQ$",
+         "en": "Step 4 · Find angle PSQ in triangle PQS"
+        },
+        "math": "\\angle PSQ = 180^\\circ - 50^\\circ - (50^\\circ + 25^\\circ) = 55^\\circ",
+        "zh": "在 $\\triangle PQS$ 中，整隻頂角 $\\angle QPS = \\angle RPQ + \\angle RPS = 25^\\circ + 50^\\circ = 75^\\circ$，再利用三角形內角和求得 $\\angle PSQ = 180^\\circ - 50^\\circ - 75^\\circ = 55^\\circ$，故選 B。",
+        "en": "In triangle PQS, angle QPS = 25° + 50° = 75° and angle PQS = 50°, so angle PSQ = 180° − 50° − 75° = 55°. Choose B.",
+        "highlight": [
+         "55^\\circ"
+        ]
+       }
+      ],
+      "traps": [
+       {
+        "opt": "A",
+        "zh": "A（$25^\\circ$）只是 $\\angle RPQ$（或 $\\angle PTS$）的值，還未進到 $\\triangle PQS$ 求 $\\angle PSQ$。",
+        "en": "Option A (25°) is only angle RPQ or angle PTS, not the required angle PSQ."
+       },
+       {
+        "opt": "C",
+        "zh": "C（$80^\\circ$）在 $\\triangle PQS$ 中只減了兩個 $50^\\circ$（$180^\\circ - 50^\\circ - 50^\\circ = 80^\\circ$），漏掉 $\\angle QPS$ 還要加上 $\\angle RPQ = 25^\\circ$。",
+        "en": "Option C (80°) subtracts only two 50° angles from 180°, forgetting that angle QPS includes the 25° angle RPQ."
+       },
+       {
+        "opt": "D",
+        "zh": "D（$105^\\circ$）把兩隻已知底角或與 $\\angle PQS$ 的補角當作答案（例如 $180^\\circ - 75^\\circ = 105^\\circ$）。",
+        "en": "Option D (105°) comes from taking 180° − 75° = 105° without subtracting angle PQS = 50°."
+       }
+      ],
+      "tip": {
+       "zh": "圓外延長線上的等腰三角形常常同時給出底角和外角，把該外角經「同弓形內角相等」帶進圓內三角形即可解題。",
+       "en": "An isosceles triangle formed on produced secants gives both its base angle and an exterior angle; carry that exterior angle back inside the circle via angles in the same segment."
+      }
+     }
+    },
+    {
+     "id": "ch11-quiz-A3",
+     "code": "A3",
+     "type": "mc",
+     "marks": 2,
+     "difficulty": 2,
+     "stem": {
+      "en": "In the figure, $BE$ meets $AC$ at $F$. If $AE = AB = BC$ and $\\angle BAE = 140^\\circ$, then $\\angle CDE =$",
+      "zh": "圖中，$BE$ 與 $AC$ 相交於 $F$。若 $AE = AB = BC$ 及 $\\angle BAE = 140^\\circ$，則 $\\angle CDE =$（原卷第 3 題）"
+     },
+     "keywords": [
+      {
+       "en": "AE = AB = BC",
+       "zh": "三條弦相等（所對圓周角相等）"
+      },
+      {
+       "en": "ACDE",
+       "zh": "圓內接四邊形 $ACDE$（對角互補）"
+      }
+     ],
+     "options": {
+      "A": "$40^\\circ$",
+      "B": "$60^\\circ$",
+      "C": "$70^\\circ$",
+      "D": "$80^\\circ$"
+     },
+     "answer": "B",
+     "answers": [
+      {
+       "math": "\\angle CDE = 60^\\circ",
+       "note": {
+        "zh": "即選項 B",
+        "en": "Option B"
+       }
+      }
+     ],
+     "anim": {
+      "points": {
+       "O": {
+        "centre": true,
+        "hidden": true
+       },
+       "E": {
+        "at": 210
+       },
+       "A": {
+        "at": 170
+       },
+       "B": {
+        "at": 130
+       },
+       "C": {
+        "at": 90
+       },
+       "D": {
+        "at": 345
+       },
+       "F": {
+        "cross": [
+         "B",
+         "E",
+         "A",
+         "C"
+        ],
+        "labelOffset": [
+         12,
+         4
+        ]
+       }
+      },
+      "segments": [
+       [
+        "E",
+        "A"
+       ],
+       [
+        "A",
+        "B"
+       ],
+       [
+        "B",
+        "C"
+       ],
+       [
+        "C",
+        "D"
+       ],
+       [
+        "D",
+        "E"
+       ],
+       [
+        "B",
+        "E"
+       ],
+       [
+        "A",
+        "C"
+       ]
+      ],
+      "givens": {
+       "arcs": [
+        [
+         "A",
+         "B",
+         "E",
+         "140°",
+         "given",
+         24
+        ]
+       ],
+       "ticks": [
+        [
+         "A",
+         "E",
+         1
+        ],
+        [
+         "A",
+         "B",
+         1
+        ],
+        [
+         "B",
+         "C",
+         1
+        ]
+       ]
+      },
+      "goal": [
+       [
+        "D",
+        "C",
+        "E",
+        "?",
+        "goal",
+        30
+       ]
+      ],
+      "steps": [
+       {
+        "zh": "在 △ABE 中，AE = AB，兩隻底角相等：$\\angle ABE = \\angle AEB\\quad = \\frac{180^\\circ - 140^\\circ}{2} = 20^\\circ$。",
+        "en": "In triangle ABE, AE = AB gives equal base angles: $\\angle ABE = \\angle AEB\\quad = \\frac{180^\\circ - 140^\\circ}{2} = 20^\\circ$.",
+        "mathLines": [
+         "\\angle ABE = \\angle AEB",
+         "= \\frac{180^\\circ - 140^\\circ}{2} = 20^\\circ"
+        ],
+        "ref": "(base ∠s, isos. △); (∠ sum of △)",
+        "polygons": [
+         [
+          "A",
+          "B",
+          "E"
+         ]
+        ],
+        "arcs": [
+         [
+          "B",
+          "A",
+          "E",
+          "20°",
+          "claim",
+          36
+         ],
+         [
+          "E",
+          "A",
+          "B",
+          "20°",
+          "claim",
+          36
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "E",
+         "F"
+        ]
+       },
+       {
+        "zh": "等弦 AB 與 BC 所對的圓周角相等：$\\angle BAC = \\angle AEB = 20^\\circ$。",
+        "en": "Equal chords AB and BC subtend equal angles at the circumference: $\\angle BAC = \\angle AEB = 20^\\circ$.",
+        "mathLines": [
+         "\\angle BAC = \\angle AEB = 20^\\circ"
+        ],
+        "ref": "(equal chords, equal ∠s)",
+        "arcs": [
+         [
+          "E",
+          "A",
+          "B",
+          "20°",
+          "claim",
+          36
+         ],
+         [
+          "A",
+          "B",
+          "C",
+          "20°",
+          "claim",
+          46
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "E",
+         "F"
+        ]
+       },
+       {
+        "zh": "從 ∠BAE 減去 ∠BAC，得出 ∠CAE：$\\angle CAE = 140^\\circ - 20^\\circ = 120^\\circ$。",
+        "en": "Subtract angle BAC from angle BAE to find angle CAE: $\\angle CAE = 140^\\circ - 20^\\circ = 120^\\circ$.",
+        "mathLines": [
+         "\\angle CAE = 140^\\circ - 20^\\circ = 120^\\circ"
+        ],
+        "ref": "(algebra)",
+        "arcs": [
+         [
+          "A",
+          "C",
+          "E",
+          "120°",
+          "claim",
+          34
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "E",
+         "F"
+        ]
+       },
+       {
+        "zh": "在圓內接四邊形 ACDE 中，對角互補：$\\angle CDE = 180^\\circ - 120^\\circ = 60^\\circ$。",
+        "en": "Opposite angles of cyclic quadrilateral ACDE are supplementary: $\\angle CDE = 180^\\circ - 120^\\circ = 60^\\circ$.",
+        "mathLines": [
+         "\\angle CDE = 180^\\circ - 120^\\circ = 60^\\circ"
+        ],
+        "ref": "(opp. ∠s, cyclic quad.)",
+        "polygons": [
+         [
+          "A",
+          "C",
+          "D",
+          "E"
+         ]
+        ],
+        "arcs": [
+         [
+          "A",
+          "C",
+          "E",
+          "120°",
+          "claim",
+          34
+         ],
+         [
+          "D",
+          "C",
+          "E",
+          "60°",
+          "claim",
+          30
+         ]
+        ],
+        "final": true,
+        "clearGoal": true,
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "E",
+         "F"
+        ],
+        "answer": "∠CDE = 60°"
+       }
+      ],
+      "layout": "side-by-side",
+      "readable": true,
+      "hideSolvedGoals": true,
+      "r": 140,
+      "cx": 210,
+      "cy": 205,
+      "intro": {
+       "zh": "三條等弦把頂點 A 旁的角連繫起來；先算 ∠AEB，再轉到圓內接四邊形 ACDE。",
+       "en": "Three equal chords link the angles around A; find angle AEB first, then use cyclic quadrilateral ACDE."
+      }
+     },
+     "solution": {
+      "steps": [
+       {
+        "title": {
+         "zh": "第 1 步 · 先求 $\\triangle ABE$ 的底角",
+         "en": "Step 1 · Find the base angles of triangle ABE"
+        },
+        "math": "\\angle ABE = \\angle AEB = \\frac{180^\\circ - 140^\\circ}{2} = 20^\\circ",
+        "zh": "在 $\\triangle ABE$ 中，$AE = AB$，因此兩隻底角相等，再由三角形內角和得 $\\angle ABE = \\angle AEB = 20^\\circ$。",
+        "en": "Since AE = AB in triangle ABE, its base angles are equal, so angle ABE = angle AEB = (180° − 140°)/2 = 20°."
+       },
+       {
+        "title": {
+         "zh": "第 2 步 · 等弦對等角得 $\\angle BAC$",
+         "en": "Step 2 · Equal chords subtend equal angles"
+        },
+        "math": "AB = BC \\implies \\angle BAC = \\angle AEB = 20^\\circ",
+        "zh": "因為 $AB = BC$，兩條等弦所對的圓周角相等，所以 $\\angle BAC = \\angle AEB = 20^\\circ$。",
+        "en": "Because AB = BC, equal chords subtend equal angles at the circumference, giving angle BAC = angle AEB = 20°."
+       },
+       {
+        "title": {
+         "zh": "第 3 步 · 算出 $\\angle CAE$",
+         "en": "Step 3 · Find angle CAE"
+        },
+        "math": "\\angle CAE = \\angle BAE - \\angle BAC = 140^\\circ - 20^\\circ = 120^\\circ",
+        "zh": "從整隻 $\\angle BAE = 140^\\circ$ 減去 $\\angle BAC = 20^\\circ$，得到圓內接四邊形 $ACDE$ 的內角 $\\angle CAE = 120^\\circ$。",
+        "en": "Subtract angle BAC from angle BAE to obtain the interior angle of cyclic quadrilateral ACDE: angle CAE = 140° − 20° = 120°."
+       },
+       {
+        "title": {
+         "zh": "第 4 步 · 用對角互補求 $\\angle CDE$",
+         "en": "Step 4 · Use supplementary opposite angles"
+        },
+        "math": "\\angle CDE = 180^\\circ - 120^\\circ = 60^\\circ",
+        "zh": "在圓內接四邊形 $ACDE$ 中，$\\angle CDE + \\angle CAE = 180^\\circ$，所以 $\\angle CDE = 180^\\circ - 120^\\circ = 60^\\circ$，選 B。",
+        "en": "Opposite angles of cyclic quadrilateral ACDE sum to 180°, so angle CDE = 180° − 120° = 60°. Choose B.",
+        "highlight": [
+         "60^\\circ"
+        ]
+       }
+      ],
+      "traps": [
+       {
+        "opt": "A",
+        "zh": "A（$40^\\circ$）誤把 $\\angle BAE = 140^\\circ$ 當成 $\\angle CDE$ 的對角，直接計算 $180^\\circ - 140^\\circ = 40^\\circ$，忽略了四邊形頂點是 $A, C, D, E$ 而不是 $B$。",
+        "en": "Option A (40°) treats angle BAE = 140° as opposite to angle CDE in a cyclic quadrilateral, overlooking that the fourth vertex is C rather than B."
+       },
+       {
+        "opt": "C",
+        "zh": "C（$70^\\circ$）誤把 $\\angle BAE = 140^\\circ$ 直接除以 2，錯當成圓心角與圓周角關係。",
+        "en": "Option C (70°) simply halves 140°, misapplying the central-angle theorem where 140° is not at the centre."
+       },
+       {
+        "opt": "D",
+        "zh": "D（$80^\\circ$）多是誤減兩次 $20^\\circ$（錯以為 $\\angle CAE = 100^\\circ$），再算 $180^\\circ - 100^\\circ = 80^\\circ$。",
+        "en": "Option D (80°) occurs if 20° is subtracted twice from 140° to get 100°, giving 180° − 100° = 80°."
+       }
+      ],
+      "tip": {
+       "zh": "用對角互補前，先逐一點名四邊形的四個頂點（本題是 $A, C, D, E$），才不會把 $\\angle BAE$ 錯當成 $\\angle CAE$。",
+       "en": "Name the four vertices of the cyclic quadrilateral (A, C, D, E) before applying opposite angles, so you never confuse angle BAE with angle CAE."
+      },
+      "alt": [
+       {
+        "name": {
+         "zh": "用等弧所對圓周角比例",
+         "en": "Using equal arcs at the circumference"
+        },
+        "zh": "三條等弦 $\\overset{\\frown}{AE} = \\overset{\\frown}{AB} = \\overset{\\frown}{BC}$ 各自對應 $20^\\circ$ 圓周角（由 $\\triangle ABE$ 得 $\\angle ABE = 20^\\circ$），而 $\\angle CDE$ 對着 $\\overset{\\frown}{CAE} = \\overset{\\frown}{CB} + \\overset{\\frown}{BA} + \\overset{\\frown}{AE}$，因此 $\\angle CDE = 3 \\times 20^\\circ = 60^\\circ$。",
+        "en": "Each of the three equal arcs AE, AB and BC subtends a 20° angle at the circumference (from angle ABE = 20°). Since angle CDE stands on arc CAE consisting of all three arcs, angle CDE = 3 × 20° = 60°."
+       }
+      ]
+     }
+    },
+    {
+     "id": "ch11-quiz-A4",
+     "code": "A4",
+     "type": "mc",
+     "marks": 2,
+     "difficulty": 2,
+     "stem": {
+      "en": "In the figure, $BOED$ and $AEC$ are straight lines. If $\\angle CAO = 18^\\circ$ and $\\overset{\\frown}{DC} : \\overset{\\frown}{AD} = 1 : 5$, find $\\angle AOB$.",
+      "zh": "圖中，$BOED$ 和 $AEC$ 均為直線。若 $\\angle CAO = 18^\\circ$ 及 $\\overset{\\frown}{DC} : \\overset{\\frown}{AD} = 1 : 5$，求 $\\angle AOB$。（原卷第 4 題）"
+     },
+     "keywords": [
+      {
+       "en": "BOED is a straight line",
+       "zh": "$BOED$ 過圓心 $O$（直徑，鄰角互補）"
+      },
+      {
+       "en": "OA = OC",
+       "zh": "半徑相等（等腰 $\\triangle OAC$）"
+      },
+      {
+       "en": "arcs prop. to ∠s at centre",
+       "zh": "弧長與所對圓心角成比例"
+      }
+     ],
+     "options": {
+      "A": "$60^\\circ$",
+      "B": "$64^\\circ$",
+      "C": "$70^\\circ$",
+      "D": "$79^\\circ$"
+     },
+     "answer": "A",
+     "answers": [
+      {
+       "math": "\\angle AOB = 60^\\circ",
+       "note": {
+        "zh": "即選項 A",
+        "en": "Option A"
+       }
+      }
+     ],
+     "anim": {
+      "points": {
+       "O": {
+        "centre": true,
+        "labelOffset": [
+         -14,
+         4
+        ]
+       },
+       "D": {
+        "at": 90
+       },
+       "B": {
+        "at": 270
+       },
+       "A": {
+        "at": 210
+       },
+       "C": {
+        "at": 66
+       },
+       "E": {
+        "cross": [
+         "B",
+         "D",
+         "A",
+         "C"
+        ],
+        "labelOffset": [
+         -12,
+         -6
+        ]
+       }
+      },
+      "segments": [
+       [
+        "B",
+        "D"
+       ],
+       [
+        "A",
+        "C"
+       ],
+       [
+        "O",
+        "A"
+       ],
+       [
+        "O",
+        "C"
+       ]
+      ],
+      "givens": {
+       "arcs": [
+        [
+         "A",
+         "C",
+         "O",
+         "18°",
+         "given",
+         34
+        ]
+       ],
+       "arcMeasures": [
+        {
+         "from": "D",
+         "to": "C",
+         "text": "1",
+         "colour": "given",
+         "offset": 16
+        },
+        {
+         "from": "A",
+         "to": "D",
+         "text": "5",
+         "colour": "given",
+         "offset": 16
+        }
+       ]
+      },
+      "goal": [
+       [
+        "O",
+        "A",
+        "B",
+        "?",
+        "goal",
+        28
+       ]
+      ],
+      "steps": [
+       {
+        "zh": "在 △OAC 中，OC = OA（半徑），底角相等：$\\angle OCA = \\angle OAC = 18^\\circ$。",
+        "en": "In triangle OAC, equal radii OC = OA give equal base angles: $\\angle OCA = \\angle OAC = 18^\\circ$.",
+        "mathLines": [
+         "\\angle OCA = \\angle OAC = 18^\\circ"
+        ],
+        "ref": "(radii of the same circle); (base ∠s, isos. △)",
+        "radii": [
+         "A",
+         "C"
+        ],
+        "polygons": [
+         [
+          "O",
+          "A",
+          "C"
+         ]
+        ],
+        "arcs": [
+         [
+          "C",
+          "A",
+          "O",
+          "18°",
+          "claim",
+          34
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "E"
+        ]
+       },
+       {
+        "zh": "用 △OAC 的內角和求得圓心角 ∠AOC：$\\angle AOC = 180^\\circ - 18^\\circ - 18^\\circ = 144^\\circ$。",
+        "en": "Use the angle sum of triangle OAC to find central angle AOC: $\\angle AOC = 180^\\circ - 18^\\circ - 18^\\circ = 144^\\circ$.",
+        "mathLines": [
+         "\\angle AOC = 180^\\circ - 18^\\circ - 18^\\circ = 144^\\circ"
+        ],
+        "ref": "(∠ sum of △)",
+        "polygons": [
+         [
+          "O",
+          "A",
+          "C"
+         ]
+        ],
+        "arcs": [
+         [
+          "O",
+          "A",
+          "C",
+          "144°",
+          "claim",
+          22
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "E"
+        ]
+       },
+       {
+        "zh": "因 弧 AC : 弧 AD = (5 + 1) : 5 = 6 : 5，按弧與圓心角成比例求 ∠AOD：$\\angle AOD = \\frac{5}{6} \\times 144^\\circ = 120^\\circ$。",
+        "en": "Since arc AC : arc AD = (5 + 1) : 5 = 6 : 5, split angle AOC proportionally: $\\angle AOD = \\frac{5}{6} \\times 144^\\circ = 120^\\circ$.",
+        "mathLines": [
+         "\\angle AOD = \\frac{5}{6} \\times 144^\\circ = 120^\\circ"
+        ],
+        "ref": "(arcs prop. to ∠s at centre)",
+        "arcs": [
+         [
+          "O",
+          "A",
+          "D",
+          "120°",
+          "claim",
+          26
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "E"
+        ]
+       },
+       {
+        "zh": "BOD 為直線，用鄰角互補求得 ∠AOB：$\\angle AOB = 180^\\circ - 120^\\circ = 60^\\circ$。",
+        "en": "Since BOD is a straight line, adjacent angles give angle AOB: $\\angle AOB = 180^\\circ - 120^\\circ = 60^\\circ$.",
+        "mathLines": [
+         "\\angle AOB = 180^\\circ - 120^\\circ = 60^\\circ"
+        ],
+        "ref": "(adj. ∠s on a st. line)",
+        "arcs": [
+         [
+          "O",
+          "A",
+          "D",
+          "120°",
+          "claim",
+          26
+         ],
+         [
+          "O",
+          "A",
+          "B",
+          "60°",
+          "claim",
+          28
+         ]
+        ],
+        "final": true,
+        "clearGoal": true,
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "E"
+        ],
+        "answer": "∠AOB = 60°"
+       }
+      ],
+      "layout": "side-by-side",
+      "readable": true,
+      "hideSolvedGoals": true,
+      "r": 130,
+      "cx": 210,
+      "cy": 205,
+      "intro": {
+       "zh": "先在等腰 △OAC 找出圓心角 ∠AOC，再按弧長比例 1 : 5 分出 ∠AOD。",
+       "en": "First find central angle AOC in isosceles triangle OAC, then split it in the arc ratio 1 : 5."
+      }
+     },
+     "solution": {
+      "steps": [
+       {
+        "title": {
+         "zh": "第 1 步 · 找出 $\\angle AOC$",
+         "en": "Step 1 · Find angle AOC"
+        },
+        "math": "OC = OA \\implies \\angle OCA = \\angle OAC = 18^\\circ, \\quad \\angle AOC = 180^\\circ - 18^\\circ - 18^\\circ = 144^\\circ",
+        "zh": "在 $\\triangle OAC$ 中，$OC = OA$（同圓半徑），所以 $\\angle OCA = \\angle OAC = 18^\\circ$，由三角形內角和得 $\\angle AOC = 144^\\circ$。",
+        "en": "In triangle OAC, OC = OA (radii), so angle OCA = angle OAC = 18°. By the angle sum of a triangle, angle AOC = 144°."
+       },
+       {
+        "title": {
+         "zh": "第 2 步 · 按弧長比例求 $\\angle AOD$",
+         "en": "Step 2 · Use the arc ratio to find angle AOD"
+        },
+        "math": "\\overset{\\frown}{AC} : \\overset{\\frown}{AD} = (5 + 1) : 5 = 6 : 5 \\implies \\angle AOD = \\frac{5}{6} \\times 144^\\circ = 120^\\circ",
+        "zh": "點 $D$ 位於劣弧 $AC$ 上，故 $\\overset{\\frown}{AC}$ 共佔 $5 + 1 = 6$ 份。按弧長與圓心角成比例，得 $\\angle AOD = \\frac{5}{6} \\times 144^\\circ = 120^\\circ$。",
+        "en": "Since D lies on minor arc AC, arc AC consists of 5 + 1 = 6 parts. Because arcs are proportional to central angles, angle AOD = (5/6) × 144° = 120°."
+       },
+       {
+        "title": {
+         "zh": "第 3 步 · 用直線鄰角求 $\\angle AOB$",
+         "en": "Step 3 · Find angle AOB on straight line BOD"
+        },
+        "math": "\\angle AOB = 180^\\circ - \\angle AOD = 180^\\circ - 120^\\circ = 60^\\circ",
+        "zh": "因為 $BOED$ 為直線，其上的鄰角總和為 $180^\\circ$（adj. $\\angle$s on a st. line），故 $\\angle AOB + \\angle AOD = 180^\\circ$，解得 $\\angle AOB = 60^\\circ$，選 A。",
+        "en": "Since BOED is a straight line, angle AOB + angle AOD = 180°, giving angle AOB = 60°. Choose A.",
+        "highlight": [
+         "60^\\circ"
+        ]
+       }
+      ],
+      "traps": [
+       {
+        "opt": "B",
+        "zh": "B（$64^\\circ$）通常因誤算 $\\angle AOD = \\frac{4}{5} \\times 144^\\circ$ 或在計算 $144^\\circ \\div 6$ 後錯減成 $64^\\circ$。",
+        "en": "Option B (64°) results from miscalculating the fraction of 144° or an arithmetic error when subtracting from 180°."
+       },
+       {
+        "opt": "C",
+        "zh": "C（$70^\\circ$）錯把 $\\angle AOD$ 算作 $110^\\circ$，再用 $180^\\circ - 110^\\circ = 70^\\circ$。",
+        "en": "Option C (70°) occurs if angle AOD is miscomputed as 110°, giving 180° − 110° = 70°."
+       },
+       {
+        "opt": "D",
+        "zh": "D（$79^\\circ$）多是把 $18^\\circ$ 用錯位置或誤將比例套用到不相關的角。",
+        "en": "Option D (79°) comes from applying the arc ratio to the wrong angle or misplacing the 18° angle."
+       }
+      ],
+      "tip": {
+       "zh": "見到半徑組成的三角形先標等角求圓心角；遇到兩段弧比 $1 : 5$ 時，記得合起來共 $6$ 份，用 $\\frac{5}{6}$ 分整隻 $\\angle AOC$。",
+       "en": "When two sides are radii, mark the equal base angles to get the central angle first; for a 1 : 5 split of a combined arc, divide by the total 1 + 5 = 6 parts."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "title": {
+    "zh": "乙部 · 長題目",
+    "en": "Section B · Conventional questions"
+   },
+   "marks": 20,
+   "questions": [
+    {
+     "id": "ch11-quiz-B1",
+     "code": "B1",
+     "type": "long",
+     "marks": 5,
+     "difficulty": 1,
+     "stem": {
+      "en": "In the figure, $AB$ and $OC$ intersect at $M$ and $AB \\perp OC$. It is given that $OB = 17\\text{ cm}$, $AB = 30\\text{ cm}$ and $MC = x\\text{ cm}$.",
+      "zh": "圖中，$AB$ 與 $OC$ 相交於 $M$，且 $AB \\perp OC$。已知 $OB = 17\\text{ cm}$、$AB = 30\\text{ cm}$ 及 $MC = x\\text{ cm}$。（原卷第 5 題）"
+     },
+     "keywords": [
+      {
+       "en": "AB ⊥ OC",
+       "zh": "$OC$ 過圓心且垂直弦 $AB$ → 平分 $AB$"
+      },
+      {
+       "en": "in terms of x",
+       "zh": "以 $x$ 表示（這小題答案含 $x$，不是數字）"
+      }
+     ],
+     "parts": [
+      {
+       "label": "(a)",
+       "marks": 2,
+       "en": "Find the length of $MB$.",
+       "zh": "求 $MB$ 的長度。"
+      },
+      {
+       "label": "(b)",
+       "marks": 1,
+       "en": "Express the length of $OM$ in terms of $x$.",
+       "zh": "以 $x$ 表示 $OM$ 的長度。"
+      },
+      {
+       "label": "(c)",
+       "marks": 2,
+       "en": "Find the value of $x$.",
+       "zh": "求 $x$ 的值。"
+      }
+     ],
+     "answers": [
+      {
+       "part": "(a)",
+       "math": "MB = 15\\text{ cm}",
+       "input": "15"
+      },
+      {
+       "part": "(b)",
+       "math": "OM = (17 - x)\\text{ cm}",
+       "input": null,
+       "note": {
+        "zh": "代數表示式（不設數字輸入格）",
+        "en": "Algebraic expression (no numerical input)"
+       }
+      },
+      {
+       "part": "(c)",
+       "math": "x = 9",
+       "input": "9"
+      }
+     ],
+     "anim": {
+      "replaceSolvedGivens": true,
+      "points": {
+       "O": {
+        "centre": true,
+        "labelOffset": [
+         12,
+         -8
+        ]
+       },
+       "C": {
+        "at": 200,
+        "labelOffset": [
+         -14,
+         12
+        ]
+       },
+       "A": {
+        "at": 138.07248693585296
+       },
+       "B": {
+        "at": 261.92751306414704
+       },
+       "M": {
+        "between": [
+         "A",
+         "B",
+         0.5
+        ],
+        "labelOffset": [
+         10,
+         -10
+        ]
+       }
+      },
+      "segments": [
+       [
+        "A",
+        "B"
+       ],
+       [
+        "O",
+        "C"
+       ],
+       [
+        "O",
+        "B"
+       ]
+      ],
+      "givens": {
+       "arcs": [
+        [
+         "M",
+         "O",
+         "B",
+         "90°",
+         "given",
+         22,
+         "sq"
+        ]
+       ],
+       "segmentLabels": [
+        {
+         "id": "OB",
+         "between": [
+          "O",
+          "B"
+         ],
+         "text": "17 cm",
+         "dx": 24,
+         "dy": 8,
+         "colour": "given"
+        },
+        {
+         "id": "MC",
+         "between": [
+          "M",
+          "C"
+         ],
+         "text": "x cm",
+         "dx": -8,
+         "dy": -14,
+         "colour": "given"
+        }
+       ],
+       "dimensions": [
+        {
+         "between": [
+          "A",
+          "B"
+         ],
+         "text": "30 cm",
+         "offset": 38,
+         "dx": -14
+        }
+       ]
+      },
+      "steps": [
+       {
+        "zh": "(a) 圓心到弦的垂線平分弦，故 MB 是 AB 的一半：$MB = \\frac{1}{2} \\times 30 = 15\\text{ cm}$。",
+        "en": "(a) The perpendicular from the centre bisects the chord, so MB is half of AB: $MB = \\frac{1}{2} \\times 30 = 15\\text{ cm}$.",
+        "mathLines": [
+         "MB = \\frac{1}{2} \\times 30 = 15\\text{ cm}"
+        ],
+        "ref": "(line from centre ⊥ chord bisects chord)",
+        "ticks": [
+         [
+          "A",
+          "M",
+          2
+         ],
+         [
+          "M",
+          "B",
+          2
+         ]
+        ],
+        "segmentLabels": [
+         {
+          "id": "MB",
+          "between": [
+           "M",
+           "B"
+          ],
+          "text": "15 cm",
+          "dx": 22,
+          "dy": -4,
+          "colour": "claim"
+         }
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "M"
+        ]
+       },
+       {
+        "zh": "(b) 同圓半徑相等得 OC = OB = 17 cm，從 OC 減去 MC：$OM = OC - MC = (17 - x)\\text{ cm}$。",
+        "en": "(b) Equal radii give OC = OB = 17 cm, so subtracting MC yields OM: $OM = OC - MC = (17 - x)\\text{ cm}$.",
+        "mathLines": [
+         "OM = OC - MC = (17 - x)\\text{ cm}"
+        ],
+        "ref": "(radii of the same circle); (addition of lengths)",
+        "radii": [
+         "B",
+         "C"
+        ],
+        "segmentLabels": [
+         {
+          "id": "OM",
+          "between": [
+           "O",
+           "M"
+          ],
+          "text": "(17 − x) cm",
+          "dx": 6,
+          "dy": -14,
+          "colour": "claim"
+         }
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "M"
+        ]
+       },
+       {
+        "zh": "(c) 在直角 △OMB 中應用畢氏定理先求 OM：$OM = \\sqrt{17^2 - 15^2} = 8\\text{ cm}$。",
+        "en": "(c) Apply Pythagoras' theorem in right-angled triangle OMB to find OM: $OM = \\sqrt{17^2 - 15^2} = 8\\text{ cm}$.",
+        "mathLines": [
+         "OM = \\sqrt{17^2 - 15^2} = 8\\text{ cm}"
+        ],
+        "ref": "(Pyth. theorem)",
+        "polygons": [
+         [
+          "O",
+          "M",
+          "B"
+         ]
+        ],
+        "segmentLabels": [
+         {
+          "id": "OM",
+          "between": [
+           "O",
+           "M"
+          ],
+          "text": "8 cm",
+          "dx": 4,
+          "dy": -14,
+          "colour": "claim"
+         }
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "M"
+        ]
+       },
+       {
+        "zh": "(c) 把 OM = 8 代回 (b) 的表示式，解出 x：$17 - x = 8\\quad x = 9$。",
+        "en": "(c) Equate OM = 8 to the expression from (b) and solve for x: $17 - x = 8\\quad x = 9$.",
+        "mathLines": [
+         "17 - x = 8",
+         "x = 9"
+        ],
+        "ref": "(algebra)",
+        "segmentLabels": [
+         {
+          "id": "MC",
+          "between": [
+           "M",
+           "C"
+          ],
+          "text": "9 cm",
+          "dx": -8,
+          "dy": -14,
+          "colour": "claim"
+         }
+        ],
+        "final": true,
+        "clearGoal": true,
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "M"
+        ],
+        "answer": "MB = 15 cm, x = 9"
+       }
+      ],
+      "layout": "side-by-side",
+      "readable": true,
+      "hideSolvedGoals": true,
+      "r": 130,
+      "cx": 225,
+      "cy": 205,
+      "intro": {
+       "zh": "已知半徑 OB = 17 cm 與弦長 AB = 30 cm，按下一步分 (a)、(b)、(c) 求解。",
+       "en": "With radius OB = 17 cm and chord AB = 30 cm given, step through parts (a), (b) and (c)."
+      }
+     },
+     "solution": {
+      "steps": [
+       {
+        "part": "(a)",
+        "title": {
+         "zh": "第 1 步 · 求 $MB$ 的長度",
+         "en": "Step 1 · Find the length of MB"
+        },
+        "math": "OC \\perp AB \\implies MB = MA = \\frac{1}{2} \\times 30\\text{ cm} = 15\\text{ cm}",
+        "zh": "因為 $OC \\perp AB$，圓心到弦的垂線平分弦（line from centre $\\perp$ chord bisects chord），所以 $MB = 15\\text{ cm}$。",
+        "en": "Since OC is perpendicular to AB, the perpendicular from the centre bisects the chord, so MB = (1/2) × 30 cm = 15 cm.",
+        "marking": "(1M)(1A)",
+        "highlight": [
+         "15\\text{ cm}"
+        ]
+       },
+       {
+        "part": "(b)",
+        "title": {
+         "zh": "第 2 步 · 以 $x$ 表示 $OM$",
+         "en": "Step 2 · Express OM in terms of x"
+        },
+        "math": "OM = OC - MC = (17 - x)\\text{ cm}",
+        "zh": "由於 $OC$ 與 $OB$ 同為半徑，$OC = 17\\text{ cm}$。減去 $MC = x\\text{ cm}$，得 $OM = (17 - x)\\text{ cm}$。",
+        "en": "Both OC and OB are radii of the circle, so OC = 17 cm. Subtracting MC = x cm gives OM = (17 − x) cm.",
+        "marking": "(1A)"
+       },
+       {
+        "part": "(c)",
+        "title": {
+         "zh": "第 3 步 · 在 $\\triangle OMB$ 用畢氏定理求 $OM$",
+         "en": "Step 3 · Apply Pythagoras' theorem in triangle OMB"
+        },
+        "math": "OM = \\sqrt{OB^2 - MB^2} = \\sqrt{17^2 - 15^2} = 8\\text{ cm}",
+        "zh": "在直角 $\\triangle OMB$ 中，由畢氏定理（Pyth. theorem）算出弦心距 $OM = \\sqrt{289 - 225} = \\sqrt{64} = 8\\text{ cm}$。",
+        "en": "In right-angled triangle OMB, Pythagoras' theorem gives OM = √(17² − 15²) = √64 = 8 cm.",
+        "marking": "(1M)"
+       },
+       {
+        "part": "(c)",
+        "title": {
+         "zh": "第 4 步 · 解出 $x$",
+         "en": "Step 4 · Solve for x"
+        },
+        "math": "17 - x = 8 \\implies x = 9",
+        "zh": "把算出的弦心距 $OM = 8\\text{ cm}$ 代入 (b) 所得的代數式 $17 - x = 8$，解得 $x = 9$。",
+        "en": "Substituting OM = 8 into the expression from part (b) gives 17 − x = 8, hence x = 9.",
+        "marking": "(1A)",
+        "highlight": [
+         "x = 9"
+        ]
+       }
+      ],
+      "traps": [
+       {
+        "label": "(a) 忘記把弦長除以 2",
+        "labelEn": "(a) Forgetting to halve AB",
+        "zh": "在直角三角形 $\\triangle OMB$ 內用錯整條弦長 $AB = 30$ 而不是半弦 $MB = 15$，會令後面畢氏定理無法開方。",
+        "en": "Using the full chord length AB = 30 instead of half-chord MB = 15 breaks the right triangle in part (c)."
+       },
+       {
+        "label": "(b) 把 $OC$ 與 $OM$ 顛倒",
+        "labelEn": "(b) Reversing OC and OM",
+        "zh": "$OC$ 才是整條半徑 $17\\text{ cm}$，故 $OM = 17 - x$，不可寫成 $x - 17$ 或 $17 + x$。",
+        "en": "The full radius is OC = 17 cm, so OM is 17 − x, not x − 17 or 17 + x."
+       },
+       {
+        "label": "(c) 答出 $OM = 8$ 便停筆",
+        "labelEn": "(c) Stopping at OM = 8",
+        "zh": "題目在 (c) 問的是 $x$（即 $MC$），不是 $OM$；算出 $OM = 8$ 後還要做 $17 - 8 = 9$。",
+        "en": "Part (c) asks for x (the length of MC), not OM; after finding OM = 8, you still need 17 − 8 = 9."
+       }
+      ],
+      "tip": {
+       "zh": "見到「圓心垂線 + 弦長 + 箭頭突出部分 $x$」，結構通常是「半弦 + $(r - x)$ + 半徑 $r$」組成畢氏定理直角三角形。",
+       "en": "Whenever a perpendicular radius meets a chord with overhang x, form the right triangle with legs half-chord and (r − x) and hypotenuse r."
+      }
+     }
+    },
+    {
+     "id": "ch11-quiz-B2",
+     "code": "B2",
+     "type": "long",
+     "marks": 5,
+     "difficulty": 2,
+     "stem": {
+      "en": "In the figure, $BD$ is a diameter of the circle $ABCD$. $AC$ and $BD$ intersect at $E$. If $AC = CD$ and $\\angle ABD = 48^\\circ$, find $\\angle BDC$.",
+      "zh": "圖中，$BD$ 是圓 $ABCD$ 的直徑。$AC$ 與 $BD$ 相交於 $E$。若 $AC = CD$ 及 $\\angle ABD = 48^\\circ$，求 $\\angle BDC$。（原卷第 6 題）"
+     },
+     "keywords": [
+      {
+       "en": "BD is a diameter",
+       "zh": "$BD$ 是直徑（連 $AD$ 可得半圓上的直角）"
+      },
+      {
+       "en": "AC = CD",
+       "zh": "$\\triangle ACD$ 是等腰三角形（$\\angle CAD = \\angle CDA$）"
+      }
+     ],
+     "parts": [
+      {
+       "label": "",
+       "marks": 5,
+       "en": "Find $\\angle BDC$.",
+       "zh": "求 $\\angle BDC$。"
+      }
+     ],
+     "answers": [
+      {
+       "part": "",
+       "math": "\\angle BDC = 24^\\circ",
+       "input": "24"
+      }
+     ],
+     "anim": {
+      "points": {
+       "O": {
+        "centre": true,
+        "hidden": true
+       },
+       "B": {
+        "at": 150
+       },
+       "D": {
+        "at": 330
+       },
+       "A": {
+        "at": 66
+       },
+       "C": {
+        "at": 198
+       },
+       "E": {
+        "cross": [
+         "A",
+         "C",
+         "B",
+         "D"
+        ],
+        "labelOffset": [
+         -12,
+         10
+        ]
+       }
+      },
+      "segments": [
+       [
+        "B",
+        "A"
+       ],
+       [
+        "B",
+        "D"
+       ],
+       [
+        "A",
+        "C"
+       ],
+       [
+        "C",
+        "D"
+       ]
+      ],
+      "givens": {
+       "arcs": [
+        [
+         "B",
+         "A",
+         "D",
+         "48°",
+         "given",
+         34
+        ]
+       ],
+       "ticks": [
+        [
+         "A",
+         "C",
+         1
+        ],
+        [
+         "C",
+         "D",
+         1
+        ]
+       ]
+      },
+      "goal": [
+       [
+        "D",
+        "B",
+        "C",
+        "?",
+        "goal",
+        34
+       ]
+      ],
+      "steps": [
+       {
+        "zh": "連接輔助線 AD，利用直徑所對的圓周角是直角：$\\angle BAD = 90^\\circ$。",
+        "en": "Join AD and use the angle in a semi-circle: $\\angle BAD = 90^\\circ$.",
+        "mathLines": [
+         "\\angle BAD = 90^\\circ"
+        ],
+        "ref": "(∠ in semi-circle)",
+        "lines": [
+         [
+          "A",
+          "D"
+         ]
+        ],
+        "arcs": [
+         [
+          "A",
+          "B",
+          "D",
+          "90°",
+          "claim",
+          24,
+          "sq"
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "E"
+        ]
+       },
+       {
+        "zh": "在 △ABD 內以三角形內角和求得 ∠BDA：$\\angle BDA = 180^\\circ - 90^\\circ - 48^\\circ = 42^\\circ$。",
+        "en": "Use the angle sum of triangle ABD to find angle BDA: $\\angle BDA = 180^\\circ - 90^\\circ - 48^\\circ = 42^\\circ$.",
+        "mathLines": [
+         "\\angle BDA = 180^\\circ - 90^\\circ - 48^\\circ = 42^\\circ"
+        ],
+        "ref": "(∠ sum of △)",
+        "polygons": [
+         [
+          "A",
+          "B",
+          "D"
+         ]
+        ],
+        "arcs": [
+         [
+          "A",
+          "B",
+          "D",
+          "90°",
+          "claim",
+          24,
+          "sq"
+         ],
+         [
+          "D",
+          "A",
+          "B",
+          "42°",
+          "claim",
+          36
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "E"
+        ]
+       },
+       {
+        "zh": "∠ACD 與 ∠ABD 同對弦 AD，由同弓形圓周角相等得：$\\angle ACD = \\angle ABD = 48^\\circ$。",
+        "en": "Angles ACD and ABD stand on the same chord AD, so they are equal: $\\angle ACD = \\angle ABD = 48^\\circ$.",
+        "mathLines": [
+         "\\angle ACD = \\angle ABD = 48^\\circ"
+        ],
+        "ref": "(∠s in the same segment)",
+        "arcs": [
+         [
+          "C",
+          "A",
+          "D",
+          "48°",
+          "claim",
+          28
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "E"
+        ]
+       },
+       {
+        "zh": "在等腰 △ACD（AC = CD）中求整隻底角 ∠ADC：$\\angle ADC = \\frac{180^\\circ - 48^\\circ}{2} = 66^\\circ$。",
+        "en": "In isosceles triangle ACD (AC = CD), find base angle ADC: $\\angle ADC = \\frac{180^\\circ - 48^\\circ}{2} = 66^\\circ$.",
+        "mathLines": [
+         "\\angle ADC = \\frac{180^\\circ - 48^\\circ}{2} = 66^\\circ"
+        ],
+        "ref": "(base ∠s, isos. △); (∠ sum of △)",
+        "polygons": [
+         [
+          "A",
+          "C",
+          "D"
+         ]
+        ],
+        "arcs": [
+         [
+          "C",
+          "A",
+          "D",
+          "48°",
+          "claim",
+          28
+         ],
+         [
+          "D",
+          "A",
+          "C",
+          "66°",
+          "claim",
+          30
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "E"
+        ]
+       },
+       {
+        "zh": "從 ∠ADC 減去 ∠BDA 即得 ∠BDC：$\\angle BDC = 66^\\circ - 42^\\circ = 24^\\circ$。",
+        "en": "Subtract angle BDA from angle ADC to obtain angle BDC: $\\angle BDC = 66^\\circ - 42^\\circ = 24^\\circ$.",
+        "mathLines": [
+         "\\angle BDC = 66^\\circ - 42^\\circ = 24^\\circ"
+        ],
+        "ref": "(algebra)",
+        "arcs": [
+         [
+          "D",
+          "A",
+          "B",
+          "42°",
+          "claim",
+          58
+         ],
+         [
+          "D",
+          "B",
+          "C",
+          "24°",
+          "claim",
+          34
+         ]
+        ],
+        "final": true,
+        "clearGoal": true,
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "E"
+        ],
+        "answer": "∠BDC = 24°"
+       }
+      ],
+      "layout": "side-by-side",
+      "readable": true,
+      "hideSolvedGoals": true,
+      "r": 140,
+      "cx": 210,
+      "cy": 205,
+      "intro": {
+       "zh": "圖中暫未連起 AD；只要先連 AD，便同時出現直徑直角與等腰 △ACD。",
+       "en": "Chord AD is not drawn yet; joining AD immediately creates both a right angle on the diameter and isosceles triangle ACD."
+      }
+     },
+     "solution": {
+      "steps": [
+       {
+        "title": {
+         "zh": "第 1 步 · 連 $AD$，找出直角 $\\angle BAD$",
+         "en": "Step 1 · Join AD to get right angle BAD"
+        },
+        "math": "\\text{Join } AD. \\quad \\angle BAD = 90^\\circ",
+        "zh": "連接 $AD$。因為 $BD$ 是直徑，半圓上的圓周角是直角（$\\angle$ in semi-circle），所以 $\\angle BAD = 90^\\circ$。",
+        "en": "Join AD. Since BD is a diameter, the angle in a semi-circle is a right angle, giving angle BAD = 90°.",
+        "marking": "(1M)"
+       },
+       {
+        "title": {
+         "zh": "第 2 步 · 求 $\\angle BDA$",
+         "en": "Step 2 · Find angle BDA"
+        },
+        "math": "\\angle BDA = 180^\\circ - 90^\\circ - 48^\\circ = 42^\\circ",
+        "zh": "在 $\\triangle ABD$ 中，由三角形內角和（$\\angle$ sum of $\\triangle$）得 $\\angle BDA = 180^\\circ - 90^\\circ - 48^\\circ = 42^\\circ$。",
+        "en": "Using the angle sum of triangle ABD, angle BDA = 180° − 90° − 48° = 42°.",
+        "marking": "(1M)"
+       },
+       {
+        "title": {
+         "zh": "第 3 步 · 用同弓形角求 $\\angle ACD$",
+         "en": "Step 3 · Find angle ACD"
+        },
+        "math": "\\angle ACD = \\angle ABD = 48^\\circ",
+        "zh": "因為 $\\angle ACD$ 與 $\\angle ABD$ 同對弦 $AD$ 並在同側，由同弓形內的圓周角相等（$\\angle$s in the same segment），因此 $\\angle ACD = 48^\\circ$。",
+        "en": "Angle ACD and angle ABD stand on the same chord AD (angles in the same segment), so angle ACD = 48°.",
+        "marking": "(1M)"
+       },
+       {
+        "title": {
+         "zh": "第 4 步 · 在等腰 $\\triangle ACD$ 求 $\\angle ADC$",
+         "en": "Step 4 · Find angle ADC in isosceles triangle ACD"
+        },
+        "math": "\\angle CAD = \\angle CDA, \\quad \\angle ADC = \\frac{180^\\circ - 48^\\circ}{2} = 66^\\circ",
+        "zh": "因為 $AC = CD$，底角 $\\angle CAD = \\angle CDA$（base $\\angle$s, isos. $\\triangle$）。在 $\\triangle ACD$ 中 $\\angle CAD + \\angle CDA + \\angle ACD = 180^\\circ$（原卷題解誤印為重複的 $\\angle ADC$），計得 $\\angle ADC = 66^\\circ$。",
+        "en": "Since AC = CD, base angles CAD and CDA are equal. By the angle sum of triangle ACD (noting that the original marking sheet misprints angle ACD as angle ADC), angle ADC = (180° − 48°)/2 = 66°.",
+        "marking": "(1M)"
+       },
+       {
+        "title": {
+         "zh": "第 5 步 · 相減求 $\\angle BDC$",
+         "en": "Step 5 · Subtract to find angle BDC"
+        },
+        "math": "\\angle BDC = \\angle ADC - \\angle BDA = 66^\\circ - 42^\\circ = 24^\\circ",
+        "zh": "由於射線 $DB$ 在 $\\angle ADC$ 內部，將兩角相減得 $\\angle BDC = 66^\\circ - 42^\\circ = 24^\\circ$。",
+        "en": "Subtracting angle BDA from angle ADC gives angle BDC = 66° − 42° = 24°.",
+        "marking": "(1A)",
+        "highlight": [
+         "24^\\circ"
+        ]
+       }
+      ],
+      "traps": [
+       {
+        "label": "忘記連輔助線 $AD$",
+        "labelEn": "Missing the construction line AD",
+        "zh": "原圖沒有畫出 $AD$（也沒有畫出 $BC$），直接看圖容易卡住；見到直徑 $BD$ 要主動連 $AD$ 或 $BC$ 造出 $90^\\circ$。",
+        "en": "Neither AD nor BC is drawn in the original figure; whenever a diameter is given, join a chord to one of its endpoints to form a 90° angle."
+       },
+       {
+        "label": "混淆 $\\angle ADC$ 與 $\\angle BDC$",
+        "labelEn": "Confusing angle ADC with angle BDC",
+        "zh": "算到等腰三角形底角 $\\angle ADC = 66^\\circ$ 只是整隻角，必須再扣去 $\\angle BDA = 42^\\circ$ 才是 $\\angle BDC$。",
+        "en": "66° is the full angle ADC of triangle ACD; you still need to subtract angle BDA = 42° to get angle BDC."
+       }
+      ],
+      "tip": {
+       "zh": "題目同時給出直徑 $BD$ 與等腰條件 $AC = CD$ 時，連 $AD$ 可一舉把「直角三角形 $\\triangle ABD$」和「等腰三角形 $\\triangle ACD$」同時連起來。",
+       "en": "When a diameter BD and an equal-chord condition AC = CD appear together, joining AD activates both right triangle ABD and isosceles triangle ACD at once."
+      },
+      "alt": [
+       {
+        "name": {
+         "zh": "改連 $BC$ 利用半圓直角",
+         "en": "Join BC instead to use the semicircle right angle"
+        },
+        "zh": "連接 $BC$ 得 $\\angle BCD = 90^\\circ$。由等弦 $AC = CD$ 得 $\\angle CBA = \\angle CBD$（同圓等弦對等角），故 $\\angle CBD = \\frac{1}{2}\\angle ABD$？小心：只有 $A, B, C, D$ 依序排列且 $AB$ 不一定是切線，$B$ 點總角是 $\\angle ABD + \\angle DBC = \\angle ABC$，而 $\\angle CAB = \\angle CDB$。最穩妥仍是按主解法連 $AD$，一步便得 $\\angle ACD = 48^\\circ$ 與 $\\angle BDA = 42^\\circ$。",
+        "en": "Joining BC gives angle BCD = 90°; then angle ACB = angle ADB and angle CBD = angle CAD = angle ADC = 90° − angle BDC. Solving angle BDC + (90° − angle BDC)/2? More cleanly, in triangle BCD, angle CBD = angle CAD = angle CDA = 42° + angle BDC, so (42° + angle BDC) + angle BDC + 90° = 180°, giving 2∠BDC = 48° and ∠BDC = 24°."
+       }
+      ]
+     }
+    },
+    {
+     "id": "ch11-quiz-B3",
+     "code": "B3",
+     "type": "long",
+     "marks": 5,
+     "difficulty": 2,
+     "stem": {
+      "en": "In the figure, $BC$ is a diameter of the circle. If $\\overset{\\frown}{BA} : \\overset{\\frown}{AD} : \\overset{\\frown}{DC} = 3 : 2 : 1$, find $\\angle ADC$.",
+      "zh": "圖中，$BC$ 是圓的直徑。若 $\\overset{\\frown}{BA} : \\overset{\\frown}{AD} : \\overset{\\frown}{DC} = 3 : 2 : 1$，求 $\\angle ADC$。（原卷第 7 題）"
+     },
+     "keywords": [
+      {
+       "en": "BC is a diameter",
+       "zh": "$BC$ 是直徑 → $\\angle BAC = 90^\\circ$"
+      },
+      {
+       "en": "arcs prop. to ∠s at ○ᶜᵉ",
+       "zh": "弧長與所對圓周角成比例（$3 = 2 + 1$）"
+      }
+     ],
+     "parts": [
+      {
+       "label": "",
+       "marks": 5,
+       "en": "Find $\\angle ADC$.",
+       "zh": "求 $\\angle ADC$。"
+      }
+     ],
+     "answers": [
+      {
+       "part": "",
+       "math": "\\angle ADC = 135^\\circ",
+       "input": "135"
+      }
+     ],
+     "anim": {
+      "points": {
+       "O": {
+        "centre": true,
+        "hidden": true
+       },
+       "B": {
+        "at": 215
+       },
+       "A": {
+        "at": 125
+       },
+       "D": {
+        "at": 65
+       },
+       "C": {
+        "at": 35
+       }
+      },
+      "segments": [
+       [
+        "B",
+        "A"
+       ],
+       [
+        "A",
+        "D"
+       ],
+       [
+        "D",
+        "C"
+       ],
+       [
+        "A",
+        "C"
+       ],
+       [
+        "B",
+        "C"
+       ]
+      ],
+      "givens": {
+       "arcMeasures": [
+        {
+         "from": "A",
+         "to": "B",
+         "text": "3",
+         "colour": "given",
+         "offset": 16
+        },
+        {
+         "from": "D",
+         "to": "A",
+         "text": "2",
+         "colour": "given",
+         "offset": 16
+        },
+        {
+         "from": "C",
+         "to": "D",
+         "text": "1",
+         "colour": "given",
+         "offset": 16
+        }
+       ]
+      },
+      "goal": [
+       [
+        "D",
+        "A",
+        "C",
+        "?",
+        "goal",
+        26
+       ]
+      ],
+      "steps": [
+       {
+        "zh": "由於 BC 是圓的直徑，半圓上的圓周角是直角：$\\angle BAC = 90^\\circ$。",
+        "en": "Since BC is a diameter of the circle, the angle in the semi-circle is a right angle: $\\angle BAC = 90^\\circ$.",
+        "mathLines": [
+         "\\angle BAC = 90^\\circ"
+        ],
+        "ref": "(∠ in semi-circle)",
+        "arcs": [
+         [
+          "A",
+          "B",
+          "C",
+          "90°",
+          "claim",
+          24,
+          "sq"
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D"
+        ]
+       },
+       {
+        "zh": "由 3 = 2 + 1 看出 弧 BA = 弧 ADC，故所對的圓周角相等：$\\overset{\\frown}{BA} = \\overset{\\frown}{ADC}\\quad \\angle ACB = \\angle ABC$。",
+        "en": "Since 3 = 2 + 1, arc BA equals arc ADC, so their circumference angles are equal: $\\overset{\\frown}{BA} = \\overset{\\frown}{ADC}\\quad \\angle ACB = \\angle ABC$.",
+        "mathLines": [
+         "\\overset{\\frown}{BA} = \\overset{\\frown}{ADC}",
+         "\\angle ACB = \\angle ABC"
+        ],
+        "ref": "(arcs prop. to ∠s at ○ᶜᵉ)",
+        "circleArcs": [
+         [
+          "A",
+          "B",
+          "D",
+          "accent"
+         ],
+         [
+          "A",
+          "C",
+          "B",
+          "claim"
+         ]
+        ],
+        "arcs": [
+         [
+          "C",
+          "A",
+          "B",
+          "x",
+          "claim",
+          34
+         ],
+         [
+          "B",
+          "A",
+          "C",
+          "x",
+          "claim",
+          34
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D"
+        ]
+       },
+       {
+        "zh": "在直角 △ABC 中求得 ∠ABC：$2\\angle ABC = 90^\\circ\\quad \\angle ABC = 45^\\circ$。",
+        "en": "Find angle ABC in right-angled triangle ABC: $2\\angle ABC = 90^\\circ\\quad \\angle ABC = 45^\\circ$.",
+        "mathLines": [
+         "2\\angle ABC = 90^\\circ",
+         "\\angle ABC = 45^\\circ"
+        ],
+        "ref": "(∠ sum of △)",
+        "polygons": [
+         [
+          "A",
+          "B",
+          "C"
+         ]
+        ],
+        "arcs": [
+         [
+          "A",
+          "B",
+          "C",
+          "90°",
+          "claim",
+          24,
+          "sq"
+         ],
+         [
+          "B",
+          "A",
+          "C",
+          "45°",
+          "claim",
+          34
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D"
+        ]
+       },
+       {
+        "zh": "在圓內接四邊形 ABCD 中，對角互補：$\\angle ADC + 45^\\circ = 180^\\circ\\quad \\angle ADC = 135^\\circ$。",
+        "en": "Opposite angles of cyclic quadrilateral ABCD are supplementary: $\\angle ADC + 45^\\circ = 180^\\circ\\quad \\angle ADC = 135^\\circ$.",
+        "mathLines": [
+         "\\angle ADC + 45^\\circ = 180^\\circ",
+         "\\angle ADC = 135^\\circ"
+        ],
+        "ref": "(opp. ∠s, cyclic quad.)",
+        "polygons": [
+         [
+          "A",
+          "B",
+          "C",
+          "D"
+         ]
+        ],
+        "arcs": [
+         [
+          "B",
+          "A",
+          "C",
+          "45°",
+          "claim",
+          34
+         ],
+         [
+          "D",
+          "A",
+          "C",
+          "135°",
+          "claim",
+          26
+         ]
+        ],
+        "final": true,
+        "clearGoal": true,
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D"
+        ],
+        "answer": "∠ADC = 135°"
+       }
+      ],
+      "layout": "side-by-side",
+      "readable": true,
+      "hideSolvedGoals": true,
+      "r": 125,
+      "cx": 210,
+      "cy": 205,
+      "intro": {
+       "zh": "留意 3 = 2 + 1，即左邊的弧 BA 與右邊的弧 ADC 一樣長；按下一步跟隨推理。",
+       "en": "Notice that 3 = 2 + 1, so arc BA equals arc ADC; press Next step to follow the solution."
+      }
+     },
+     "solution": {
+      "steps": [
+       {
+        "title": {
+         "zh": "第 1 步 · 半圓上的圓周角是直角",
+         "en": "Step 1 · Angle in a semi-circle"
+        },
+        "math": "\\angle BAC = 90^\\circ",
+        "zh": "因為 $BC$ 是圓的直徑，半圓上的圓周角是直角（$\\angle$ in semi-circle），所以 $\\angle BAC = 90^\\circ$。",
+        "en": "Because BC is a diameter, the angle in a semi-circle is 90°, giving angle BAC = 90°.",
+        "marking": "(1A)"
+       },
+       {
+        "title": {
+         "zh": "第 2 步 · 由弧比 $3 : 2 : 1$ 推出等弧與等角",
+         "en": "Step 2 · Deduce equal arcs and equal angles from 3 : 2 : 1"
+        },
+        "math": "\\overset{\\frown}{BA} : \\overset{\\frown}{AD} : \\overset{\\frown}{DC} = 3 : 2 : 1 \\implies \\overset{\\frown}{BA} = \\overset{\\frown}{ADC} \\implies \\angle ACB = \\angle ABC",
+        "zh": "由 $\\overset{\\frown}{BA} : \\overset{\\frown}{AD} : \\overset{\\frown}{DC} = 3 : 2 : 1$ 可知 $\\overset{\\frown}{BA}$ 佔 $3$ 份而 $\\overset{\\frown}{ADC}$ 佔 $2 + 1 = 3$ 份，即 $\\overset{\\frown}{BA} = \\overset{\\frown}{ADC}$。按弧長與圓周角成比例（arcs prop. to $\\angle$s at $\\circ^{\\text{ce}}$），得 $\\angle ACB = \\angle ABC$。",
+        "en": "From the arc ratio 3 : 2 : 1, arc BA has 3 parts while arc ADC has 2 + 1 = 3 parts, so arc BA = arc ADC. Since arcs are proportional to angles at the circumference, angle ACB = angle ABC.",
+        "marking": "(1M)"
+       },
+       {
+        "title": {
+         "zh": "第 3 步 · 在 $\\triangle ABC$ 求 $\\angle ABC$",
+         "en": "Step 3 · Find angle ABC in triangle ABC"
+        },
+        "math": "\\angle ACB + \\angle ABC + 90^\\circ = 180^\\circ \\implies 2\\angle ABC = 90^\\circ \\implies \\angle ABC = 45^\\circ",
+        "zh": "在 $\\triangle ABC$ 中代入 $\\angle ACB = \\angle ABC$ 與 $\\angle BAC = 90^\\circ$，由三角形內角和得 $2\\angle ABC = 90^\\circ$，即 $\\angle ABC = 45^\\circ$。",
+        "en": "In triangle ABC, substituting angle ACB = angle ABC and angle BAC = 90° into the angle sum gives 2∠ABC = 90°, so ∠ABC = 45°.",
+        "marking": "(1M)"
+       },
+       {
+        "title": {
+         "zh": "第 4 步 · 對角互補求 $\\angle ADC$",
+         "en": "Step 4 · Use supplementary opposite angles"
+        },
+        "math": "\\angle ADC + \\angle ABC = 180^\\circ \\implies \\angle ADC + 45^\\circ = 180^\\circ \\implies \\angle ADC = 135^\\circ",
+        "zh": "在圓內接四邊形 $ABCD$ 中，對角互補（opp. $\\angle$s, cyclic quad.），因此 $\\angle ADC = 180^\\circ - 45^\\circ = 135^\\circ$。",
+        "en": "Opposite angles of cyclic quadrilateral ABCD are supplementary, so angle ADC = 180° − 45° = 135°.",
+        "marking": "(1M)(1A)",
+        "highlight": [
+         "135^\\circ"
+        ]
+       }
+      ],
+      "traps": [
+       {
+        "label": "誤以為 $\\overset{\\frown}{BC}$ 也是 1 份或 6 份之內",
+        "labelEn": "Misreading which arcs sum to the semi-circle",
+        "zh": "比例 $3 : 2 : 1$ 只涵蓋上半圓 $\\overset{\\frown}{BADC}$，所以 $3 + 2 + 1 = 6$ 份對應半圓 $180^\\circ$（不是全圓 $360^\\circ$）。",
+        "en": "The ratio 3 : 2 : 1 covers only the semi-circle BADC (180° at the centre), not the whole 360° circle."
+       },
+       {
+        "label": "漏寫 $\\angle BAC = 90^\\circ$ 或理由",
+        "labelEn": "Omitting the semi-circle right angle",
+        "zh": "官評給 $\\angle BAC = 90^\\circ$ 單獨 1 分，並要求引用直徑半圓性質。",
+        "en": "Stating angle BAC = 90° with the semi-circle reason carries its own 1A mark in the scheme."
+       }
+      ],
+      "tip": {
+       "zh": "直徑 $BC$ 把圓周分成兩個半圓：上面 $\\overset{\\frown}{BADC}$ 共 $6$ 份（對應 $180^\\circ$ 圓心角），下面 $\\overset{\\frown}{BC}$ 亦佔 $6$ 份；無論用等腰直角三角形抑或弧佔份數都一樣得出 $135^\\circ$。",
+       "en": "Diameter BC divides the circle into two semi-circles: upper arc BADC has 6 parts (180° at the centre), and lower arc BC also has 6 parts."
+      },
+      "alt": [
+       {
+        "name": {
+         "zh": "把半圓總弧長按 $6$ 份直接計算",
+         "en": "Split the semi-circle directly into 6 parts"
+        },
+        "zh": "由於 $BC$ 是直徑，半圓 $\\overset{\\frown}{BADC}$ 佔 $180^\\circ$ 圓心角（對應圓周角 $90^\\circ$），所以弧 $BA$、$AD$、$DC$ 分別對應圓心角 $90^\\circ$、$60^\\circ$、$30^\\circ$，而下半圓 $\\overset{\\frown}{BC}$ 對應 $180^\\circ$。$\\angle ADC$ 所對的優弧 $\\overset{\\frown}{ABC}$ 對應圓心角 $90^\\circ + 180^\\circ = 270^\\circ$，故 $\\angle ADC = \\frac{1}{2} \\times 270^\\circ = 135^\\circ$。",
+        "en": "Since BC is a diameter, semi-circle BADC spans 180° at the centre, so arcs BA, AD and DC correspond to central angles 90°, 60° and 30°, while lower semi-circle BC spans 180°. Angle ADC stands on major arc ABC (90° + 180° = 270°), so angle ADC = 270°/2 = 135°."
+       }
+      ]
+     }
+    },
+    {
+     "id": "ch11-quiz-B4",
+     "code": "B4",
+     "type": "long",
+     "marks": 5,
+     "difficulty": 2,
+     "stem": {
+      "en": "In the figure, $ABCD$ is a quadrilateral and its diagonals intersect at $K$. $\\angle ADK = 37^\\circ$, $\\angle AKB = 75^\\circ$, $\\angle DCK = 33^\\circ$ and $\\angle BCD = 70^\\circ$.",
+      "zh": "圖中，$ABCD$ 是一個四邊形，其對角線相交於 $K$。$\\angle ADK = 37^\\circ$、$\\angle AKB = 75^\\circ$、$\\angle DCK = 33^\\circ$ 及 $\\angle BCD = 70^\\circ$。（原卷第 8 題）"
+     },
+     "keywords": [
+      {
+       "en": "Prove that ABCD is a cyclic quadrilateral",
+       "zh": "先用逆定理證四點共圓，不可先引用共圓性質"
+      },
+      {
+       "en": "diagonals intersect at K",
+       "zh": "對角線 $AC$ 與 $BD$ 相交於 $K$（均為直線）"
+      }
+     ],
+     "parts": [
+      {
+       "label": "(a)",
+       "marks": 2,
+       "en": "Prove that $ABCD$ is a cyclic quadrilateral.",
+       "zh": "證明 $ABCD$ 是一個圓內接四邊形。"
+      },
+      {
+       "label": "(b)",
+       "marks": 3,
+       "en": "Find $\\angle ABC$.",
+       "zh": "求 $\\angle ABC$。"
+      }
+     ],
+     "answers": [
+      {
+       "part": "(a)",
+       "math": "ABCD\\text{ is a cyclic quadrilateral}",
+       "input": null,
+       "note": {
+        "zh": "證明題（不設數字輸入格）",
+        "en": "Proof question (no numerical input)"
+       }
+      },
+      {
+       "part": "(b)",
+       "math": "\\angle ABC = 71^\\circ",
+       "input": "71"
+      }
+     ],
+     "anim": {
+      "circle": false,
+      "points": {
+       "O": {
+        "centre": true,
+        "hidden": true
+       },
+       "A": {
+        "at": 130
+       },
+       "D": {
+        "at": 64
+       },
+       "C": {
+        "at": 348
+       },
+       "B": {
+        "at": 204
+       },
+       "K": {
+        "cross": [
+         "A",
+         "C",
+         "B",
+         "D"
+        ],
+        "labelOffset": [
+         0,
+         18
+        ]
+       }
+      },
+      "segments": [
+       [
+        "A",
+        "B"
+       ],
+       [
+        "B",
+        "C"
+       ],
+       [
+        "C",
+        "D"
+       ],
+       [
+        "D",
+        "A"
+       ],
+       [
+        "A",
+        "C"
+       ],
+       [
+        "B",
+        "D"
+       ]
+      ],
+      "givens": {
+       "arcs": [
+        [
+         "D",
+         "A",
+         "K",
+         "37°",
+         "given",
+         34
+        ],
+        [
+         "K",
+         "A",
+         "B",
+         "75°",
+         "given",
+         24
+        ],
+        [
+         "C",
+         "D",
+         "K",
+         "33°",
+         "given",
+         42
+        ],
+        [
+         "C",
+         "B",
+         "D",
+         "70°",
+         "given",
+         24,
+         null,
+         [
+          -14,
+          -4
+         ]
+        ]
+       ]
+      },
+      "goal": [
+       [
+        "B",
+        "A",
+        "C",
+        "?",
+        "goal",
+        32
+       ]
+      ],
+      "steps": [
+       {
+        "zh": "(a) 從整隻 ∠BCD 減去 ∠DCK，計出 ∠ACB：$\\angle ACB = 70^\\circ - 33^\\circ = 37^\\circ$。",
+        "en": "(a) Subtract angle DCK from angle BCD to find angle ACB: $\\angle ACB = 70^\\circ - 33^\\circ = 37^\\circ$.",
+        "mathLines": [
+         "\\angle ACB = 70^\\circ - 33^\\circ = 37^\\circ"
+        ],
+        "ref": "(algebra)",
+        "arcs": [
+         [
+          "C",
+          "B",
+          "A",
+          "37°",
+          "claim",
+          58
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "K"
+        ]
+       },
+       {
+        "zh": "(a) ∠ADB 與 ∠ACB 同在弦 AB 的一側且均等於 37°，故四點共圓：$\\angle ADB = \\angle ACB = 37^\\circ\\quad ABCD\\text{ is a cyclic quadrilateral}$。",
+        "en": "(a) Angles ADB and ACB lie on the same side of segment AB and both equal 37°, so ABCD is cyclic: $\\angle ADB = \\angle ACB = 37^\\circ\\quad ABCD\\text{ is a cyclic quadrilateral}$.",
+        "mathLines": [
+         "\\angle ADB = \\angle ACB = 37^\\circ",
+         "ABCD\\text{ is a cyclic quadrilateral}"
+        ],
+        "ref": "(converse of ∠s in the same segment)",
+        "polygons": [
+         [
+          "A",
+          "B",
+          "C",
+          "D"
+         ]
+        ],
+        "arcs": [
+         [
+          "D",
+          "A",
+          "K",
+          "37°",
+          "given",
+          34
+         ],
+         [
+          "C",
+          "B",
+          "A",
+          "37°",
+          "claim",
+          58
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "K"
+        ]
+       },
+       {
+        "zh": "(b) 既證得 ABCD 共圓，對著同一弦 AD 的角相等：$\\angle ABD = \\angle ACD = 33^\\circ$。",
+        "en": "(b) Now that ABCD is cyclic, angles standing on chord AD are equal: $\\angle ABD = \\angle ACD = 33^\\circ$.",
+        "mathLines": [
+         "\\angle ABD = \\angle ACD = 33^\\circ"
+        ],
+        "ref": "(∠s in the same segment)",
+        "arcs": [
+         [
+          "B",
+          "A",
+          "D",
+          "33°",
+          "claim",
+          36
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "K"
+        ]
+       },
+       {
+        "zh": "(b) 利用 △BKC 的外角 ∠AKB = 75°，求得 ∠KBC：$\\angle KBC = 75^\\circ - 37^\\circ = 38^\\circ$。",
+        "en": "(b) Use exterior angle AKB = 75° of triangle BKC to find angle KBC: $\\angle KBC = 75^\\circ - 37^\\circ = 38^\\circ$.",
+        "mathLines": [
+         "\\angle KBC = 75^\\circ - 37^\\circ = 38^\\circ"
+        ],
+        "ref": "(ext. ∠ of △)",
+        "polygons": [
+         [
+          "B",
+          "K",
+          "C"
+         ]
+        ],
+        "arcs": [
+         [
+          "B",
+          "K",
+          "C",
+          "38°",
+          "claim",
+          48
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "K"
+        ]
+       },
+       {
+        "zh": "(b) 把兩隻部分角相加即得 ∠ABC：$\\angle ABC = 33^\\circ + 38^\\circ = 71^\\circ$。",
+        "en": "(b) Add the two parts to find angle ABC: $\\angle ABC = 33^\\circ + 38^\\circ = 71^\\circ$.",
+        "mathLines": [
+         "\\angle ABC = 33^\\circ + 38^\\circ = 71^\\circ"
+        ],
+        "ref": "(algebra)",
+        "arcs": [
+         [
+          "B",
+          "A",
+          "D",
+          "33°",
+          "claim",
+          36
+         ],
+         [
+          "B",
+          "K",
+          "C",
+          "38°",
+          "claim",
+          48
+         ],
+         [
+          "B",
+          "A",
+          "C",
+          "71°",
+          "claim",
+          24
+         ]
+        ],
+        "final": true,
+        "clearGoal": true,
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "K"
+        ],
+        "answer": "∠ABC = 71°"
+       }
+      ],
+      "layout": "side-by-side",
+      "readable": true,
+      "hideSolvedGoals": true,
+      "r": 155,
+      "cx": 205,
+      "cy": 245,
+      "intro": {
+       "zh": "圖中暫未畫圓：先在 (a) 比較對著 AB 的兩隻角以證共圓，再到 (b) 求 ∠ABC。",
+       "en": "No circle is drawn here: prove concyclicity on chord AB in (a) before finding angle ABC in (b)."
+      }
+     },
+     "solution": {
+      "steps": [
+       {
+        "part": "(a)",
+        "title": {
+         "zh": "第 1 步 · 先求 $\\angle ACB$",
+         "en": "Step 1 · Find angle ACB"
+        },
+        "math": "\\angle ACB = \\angle BCD - \\angle DCA = 70^\\circ - 33^\\circ = 37^\\circ",
+        "zh": "由於對角線 $A, K, C$ 共線，可知 $\\angle DCA = \\angle DCK = 33^\\circ$，從整隻角 $\\angle BCD = 70^\\circ$ 減去它便得 $\\angle ACB = 70^\\circ - 33^\\circ = 37^\\circ$。",
+        "en": "Because A, K, C are collinear, angle DCA = angle DCK = 33°, giving angle ACB = 70° − 33° = 37°.",
+        "marking": "(1M)"
+       },
+       {
+        "part": "(a)",
+        "title": {
+         "zh": "第 2 步 · 比較對著 $AB$ 的角，證得共圓",
+         "en": "Step 2 · Compare the angles on AB to conclude concyclicity"
+        },
+        "math": "\\angle ADB = \\angle ACB = 37^\\circ \\implies ABCD\\text{ is a cyclic quadrilateral}",
+        "zh": "由於 $\\angle ADB = \\angle ADK = 37^\\circ = \\angle ACB$，且 $C, D$ 在 $AB$ 的同一側，因此 $ABCD$ 是圓內接四邊形（converse of $\\angle$s in the same segment）。官評註明：理由正確才給滿 2 分，缺理由只得 1 分。",
+        "en": "Since angle ADB = angle ACB = 37° on the same side of AB, ABCD is a cyclic quadrilateral by the converse of angles in the same segment. Both marks require the correct reason.",
+        "marking": "(1A)"
+       },
+       {
+        "part": "(b)",
+        "title": {
+         "zh": "第 3 步 · 用同弓形圓周角求 $\\angle ABD$",
+         "en": "Step 3 · Find angle ABD using the cyclic quadrilateral"
+        },
+        "math": "\\angle ABD = \\angle ACD = 33^\\circ",
+        "zh": "由 (a) 已知 $ABCD$ 是圓內接四邊形，故站在同一弦 $AD$ 上的角相等（$\\angle$s in the same segment），得 $\\angle ABD = \\angle ACD = 33^\\circ$。",
+        "en": "Since ABCD is cyclic from (a), angles in the same segment on chord AD are equal, so angle ABD = angle ACD = 33°.",
+        "marking": "(1M)"
+       },
+       {
+        "part": "(b)",
+        "title": {
+         "zh": "第 4 步 · 在 $\\triangle BKC$ 用外角求 $\\angle KBC$",
+         "en": "Step 4 · Find angle KBC using the exterior angle"
+        },
+        "math": "\\angle KBC = \\angle AKB - \\angle ACB = 75^\\circ - 37^\\circ = 38^\\circ",
+        "zh": "在 $\\triangle BKC$ 中，$\\angle AKB = 75^\\circ$ 是三角形的外角（ext. $\\angle$ of $\\triangle$），等於兩內對角之和，因此 $\\angle KBC = 75^\\circ - 37^\\circ = 38^\\circ$。",
+        "en": "In triangle BKC, angle AKB is an exterior angle, so angle KBC = 75° − 37° = 38°.",
+        "marking": "(1M)"
+       },
+       {
+        "part": "(b)",
+        "title": {
+         "zh": "第 5 步 · 相加求 $\\angle ABC$",
+         "en": "Step 5 · Add to find angle ABC"
+        },
+        "math": "\\angle ABC = \\angle ABD + \\angle KBC = 33^\\circ + 38^\\circ = 71^\\circ",
+        "zh": "把兩個相鄰部分角相加，得 $\\angle ABC = 33^\\circ + 38^\\circ = 71^\\circ$。",
+        "en": "Adding the two adjacent parts gives angle ABC = 33° + 38° = 71°.",
+        "marking": "(1A)",
+        "highlight": [
+         "71^\\circ"
+        ]
+       }
+      ],
+      "traps": [
+       {
+        "label": "(a) 未證共圓就寫錯理由方向",
+        "labelEn": "(a) Writing the forward theorem instead of the converse",
+        "zh": "(a) 是由「角相等」推「共圓」，理由必須寫 `converse of ∠s in the same segment`，漏寫 `converse of` 會被扣分。",
+        "en": "Part (a) proves concyclicity from equal angles, so the reason must be the converse of angles in the same segment rather than the forward property."
+       },
+       {
+        "label": "(b) 誤以為 $\\angle ABD = 37^\\circ$",
+        "labelEn": "(b) Mixing up angle ABD and angle ADB",
+        "zh": "要注意站在弦 $AD$ 上的是 $\\angle ABD$ 與 $\\angle ACD$（$33^\\circ$），不是 $\\angle ADB$（$37^\\circ$）。",
+        "en": "Angle ABD pairs with angle ACD (33°) on chord AD, whereas 37° stands on chord AB."
+       }
+      ],
+      "tip": {
+       "zh": "證明四點共圓時，寫清「對哪條弦、哪兩隻角相等」再附上 `converse of` 理由；進到 (b) 才可使用正向定理把其他角搬過去。",
+       "en": "When proving concyclicity, identify the shared chord and the two equal angles with the converse reason; only in part (b) should you apply forward cyclic-quadrilateral properties."
+      },
+      "alt": [
+       {
+        "name": {
+         "zh": "在 (b) 改用圓內接四邊形對角互補",
+         "en": "Use supplementary opposite angles in (b)"
+        },
+        "zh": "在 $\\triangle AKD$ 中，外角 $\\angle AKB = 75^\\circ$ 得 $\\angle DAC = 75^\\circ - 37^\\circ = 38^\\circ$，於是在 $\\triangle ACD$ 得 $\\angle ADC = 180^\\circ - 38^\\circ - 33^\\circ = 109^\\circ$；再用圓內接四邊形對角互補得 $\\angle ABC = 180^\\circ - 109^\\circ = 71^\\circ$。",
+        "en": "In triangle AKD, exterior angle AKB = 75° gives angle DAC = 75° − 37° = 38°, so in triangle ACD angle ADC = 180° − 38° − 33° = 109°. Opposite angles of cyclic quadrilateral ABCD then give angle ABC = 180° − 109° = 71°."
+       }
+      ]
+     }
+    },
+    {
+     "id": "ch11-quiz-bonus",
+     "code": "Bonus",
+     "type": "long",
+     "marks": 3,
+     "difficulty": 3,
+     "bonus": true,
+     "stem": {
+      "en": "In the figure, $\\triangle ABC$ and $\\triangle DEF$ are equilateral triangles. $D$ is the mid-point of $AB$. $C$ lies in the line segment $EF$. Find $\\angle BFD$.",
+      "zh": "圖中，$\\triangle ABC$ 和 $\\triangle DEF$ 均為等邊三角形。$D$ 是 $AB$ 的中點，$C$ 位於線段 $EF$ 上。求 $\\angle BFD$。（原卷加分題第 9 題）"
+     },
+     "keywords": [
+      {
+       "en": "equilateral triangles",
+       "zh": "等邊三角形每隻內角為 $60^\\circ$，三邊相等"
+      },
+      {
+       "en": "D is the mid-point of AB",
+       "zh": "$AD = DB$（連 $CD$ 便得高線與角平分線）"
+      },
+      {
+       "en": "C lies in the line segment EF",
+       "zh": "$E, C, F$ 共線，故 $\\angle CFD = \\angle EFD = 60^\\circ$"
+      }
+     ],
+     "parts": [
+      {
+       "label": "",
+       "marks": 3,
+       "en": "Find $\\angle BFD$.",
+       "zh": "求 $\\angle BFD$。"
+      }
+     ],
+     "answers": [
+      {
+       "part": "",
+       "math": "\\angle BFD = 30^\\circ",
+       "input": "30"
+      }
+     ],
+     "anim": {
+      "circle": false,
+      "points": {
+       "O": {
+        "centre": true,
+        "hidden": true
+       },
+       "B": {
+        "at": 300,
+        "labelOffset": [
+         12,
+         14
+        ]
+       },
+       "C": {
+        "at": 120,
+        "labelOffset": [
+         6,
+         -14
+        ]
+       },
+       "D": {
+        "at": 240,
+        "labelOffset": [
+         0,
+         18
+        ]
+       },
+       "F": {
+        "at": 32,
+        "labelOffset": [
+         14,
+         -4
+        ]
+       },
+       "A": {
+        "extend": [
+         "B",
+         "D"
+        ],
+        "k": 1.0,
+        "labelOffset": [
+         -14,
+         14
+        ]
+       },
+       "E": {
+        "at": 136.0,
+        "r": 1.438679602330907,
+        "labelOffset": [
+         -12,
+         -12
+        ]
+       }
+      },
+      "segments": [
+       [
+        "A",
+        "B"
+       ],
+       [
+        "B",
+        "C"
+       ],
+       [
+        "C",
+        "A"
+       ],
+       [
+        "D",
+        "E"
+       ],
+       [
+        "E",
+        "F"
+       ],
+       [
+        "F",
+        "D"
+       ]
+      ],
+      "givens": {
+       "ticks": [
+        [
+         "A",
+         "D",
+         2
+        ],
+        [
+         "D",
+         "B",
+         2
+        ]
+       ],
+       "notes": [
+        [
+         "△ABC, △DEF equil.",
+         210,
+         386
+        ]
+       ]
+      },
+      "goal": [
+       [
+        "F",
+        "B",
+        "D",
+        "?",
+        "goal",
+        28
+       ]
+      ],
+      "steps": [
+       {
+        "zh": "連 CD；兩個等邊三角形給出 ∠CFD = ∠CBD = 60°，且同對 CD 同側，故四點共圓：$\\angle CFD = \\angle CBD = 60^\\circ\\quad C, D, B, F\\text{ are concyclic}$。",
+        "en": "Join CD; the equilateral triangles give angles CFD = CBD = 60° on the same side of CD, so the four points are concyclic: $\\angle CFD = \\angle CBD = 60^\\circ\\quad C, D, B, F\\text{ are concyclic}$.",
+        "mathLines": [
+         "\\angle CFD = \\angle CBD = 60^\\circ",
+         "C, D, B, F\\text{ are concyclic}"
+        ],
+        "ref": "(converse of ∠s in the same segment)",
+        "lines": [
+         [
+          "C",
+          "D"
+         ]
+        ],
+        "arcs": [
+         [
+          "F",
+          "C",
+          "D",
+          "60°",
+          "claim",
+          26
+         ],
+         [
+          "B",
+          "C",
+          "D",
+          "60°",
+          "claim",
+          26
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "E",
+         "F"
+        ]
+       },
+       {
+        "zh": "因 CA = CB 及 AD = DB，由 SSS 得 △CDA ≅ △CDB，直線鄰角平分得直角：$\\triangle CDA \\cong \\triangle CDB\\quad \\angle CDB = 90^\\circ$。",
+        "en": "With CA = CB and AD = DB, SSS congruence gives triangle CDA congruent to triangle CDB, so equal adjacent angles on AB give 90°: $\\triangle CDA \\cong \\triangle CDB\\quad \\angle CDB = 90^\\circ$.",
+        "mathLines": [
+         "\\triangle CDA \\cong \\triangle CDB",
+         "\\angle CDB = 90^\\circ"
+        ],
+        "ref": "(SSS); (corr. ∠s, ≅ △s); (adj. ∠s on a st. line)",
+        "polygons": [
+         [
+          "C",
+          "D",
+          "A"
+         ],
+         [
+          "C",
+          "D",
+          "B"
+         ]
+        ],
+        "arcs": [
+         [
+          "D",
+          "B",
+          "C",
+          "90°",
+          "claim",
+          22,
+          "sq"
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "E",
+         "F"
+        ]
+       },
+       {
+        "zh": "在 △CDB 中用內角和算出 ∠DCB：$\\angle DCB = 180^\\circ - 90^\\circ - 60^\\circ = 30^\\circ$。",
+        "en": "Use the angle sum of triangle CDB to find angle DCB: $\\angle DCB = 180^\\circ - 90^\\circ - 60^\\circ = 30^\\circ$.",
+        "mathLines": [
+         "\\angle DCB = 180^\\circ - 90^\\circ - 60^\\circ = 30^\\circ"
+        ],
+        "ref": "(∠ sum of △)",
+        "polygons": [
+         [
+          "C",
+          "D",
+          "B"
+         ]
+        ],
+        "arcs": [
+         [
+          "D",
+          "B",
+          "C",
+          "90°",
+          "claim",
+          22,
+          "sq"
+         ],
+         [
+          "B",
+          "C",
+          "D",
+          "60°",
+          "claim",
+          26
+         ],
+         [
+          "C",
+          "D",
+          "B",
+          "30°",
+          "claim",
+          38
+         ]
+        ],
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "E",
+         "F"
+        ]
+       },
+       {
+        "zh": "在共圓四點 C, D, B, F 中，站在同一弦 BD 上的圓周角相等：$\\angle BFD = \\angle DCB = 30^\\circ$。",
+        "en": "Among the concyclic points C, D, B, F, angles standing on the same chord BD are equal: $\\angle BFD = \\angle DCB = 30^\\circ$.",
+        "mathLines": [
+         "\\angle BFD = \\angle DCB = 30^\\circ"
+        ],
+        "ref": "(∠s in the same segment)",
+        "arcs": [
+         [
+          "C",
+          "D",
+          "B",
+          "30°",
+          "claim",
+          38
+         ],
+         [
+          "F",
+          "B",
+          "D",
+          "30°",
+          "claim",
+          28
+         ]
+        ],
+        "final": true,
+        "clearGoal": true,
+        "clearAngle": [
+         "O",
+         "A",
+         "B",
+         "C",
+         "D",
+         "E",
+         "F"
+        ],
+        "answer": "∠BFD = 30°"
+       }
+      ],
+      "layout": "side-by-side",
+      "readable": true,
+      "hideSolvedGoals": true,
+      "r": 120,
+      "cx": 245,
+      "cy": 220,
+      "intro": {
+       "zh": "這題沒有畫圓，卻隱藏了一組共圓四點：連起 CD 後比較 ∠CFD 與 ∠CBD。",
+       "en": "No circle appears in the diagram, yet four points are concyclic: join CD and compare angles CFD and CBD."
+      }
+     },
+     "solution": {
+      "steps": [
+       {
+        "title": {
+         "zh": "第 1 步 · 連 $CD$，證 $C, D, B, F$ 四點共圓",
+         "en": "Step 1 · Join CD and prove C, D, B, F are concyclic"
+        },
+        "math": "\\text{Join } CD. \\quad \\angle CFD = \\angle CBD = 60^\\circ \\implies C, D, B, F \\text{ are concyclic}",
+        "zh": "連接 $CD$。因為 $\\triangle DEF$ 和 $\\triangle ABC$ 都是等邊三角形，且 $C$ 在 $EF$ 上、$D$ 在 $AB$ 上，所以 $\\angle CFD = \\angle CBD = 60^\\circ$。兩角在 $CD$ 同側相等，由同弓形圓周角逆定理（converse of $\\angle$s in the same segment）證得 $C, D, B, F$ 四點共圓。",
+        "en": "Join CD. Because triangles DEF and ABC are equilateral with C on EF and D on AB, angle CFD = angle CBD = 60°. Since both lie on the same side of CD, C, D, B and F are concyclic by the converse of angles in the same segment.",
+        "marking": "(1M)"
+       },
+       {
+        "title": {
+         "zh": "第 2 步 · 證 $CD \\perp AB$（$\\angle CDB = 90^\\circ$）",
+         "en": "Step 2 · Show CD is perpendicular to AB"
+        },
+        "math": "CA = CB,\\; AD = DB \\implies \\triangle CDA \\cong \\triangle CDB \\; (\\text{SSS}) \\implies \\angle CDA = \\angle CDB = 90^\\circ",
+        "zh": "在等邊 $\\triangle ABC$ 中，$CA = CB$ 且 $AD = DB$，加上公共邊 $CD$，故 $\\triangle CDA \\cong \\triangle CDB$，從而 $\\angle CDA = \\angle CDB = 90^\\circ$。",
+        "en": "In equilateral triangle ABC, CA = CB, AD = DB and CD is common, so triangle CDA is congruent to triangle CDB, giving angle CDA = angle CDB = 90°."
+       },
+       {
+        "title": {
+         "zh": "第 3 步 · 在 $\\triangle CDB$ 求 $\\angle DCB$",
+         "en": "Step 3 · Find angle DCB in triangle CDB"
+        },
+        "math": "\\angle CDB + \\angle CBD + \\angle DCB = 180^\\circ \\implies \\angle DCB = 180^\\circ - 90^\\circ - 60^\\circ = 30^\\circ",
+        "zh": "在 $\\triangle CDB$ 應用內角和（原卷題解誤印成三個 $\\angle CDB$ 相加，應為 $\\angle CDB + \\angle CBD + \\angle DCB = 180^\\circ$），得 $\\angle DCB = 180^\\circ - 90^\\circ - 60^\\circ = 30^\\circ$。",
+        "en": "By the angle sum of triangle CDB (correcting the printing slip in the original solution sheet), angle DCB = 180° − 90° − 60° = 30°.",
+        "marking": "(1M)"
+       },
+       {
+        "title": {
+         "zh": "第 4 步 · 用同弓形圓周角求 $\\angle BFD$",
+         "en": "Step 4 · Find angle BFD using the concyclic circle"
+        },
+        "math": "\\angle BFD = \\angle DCB = 30^\\circ",
+        "zh": "由第 1 步 $C, D, B, F$ 四點共圓，$\\angle BFD$ 與 $\\angle DCB$ 站在同一弦 $BD$ 上（$\\angle$s in the same segment），因此 $\\angle BFD = 30^\\circ$。",
+        "en": "Since C, D, B and F are concyclic, angle BFD and angle DCB stand on the same chord BD (angles in the same segment), so angle BFD = 30°.",
+        "marking": "(1A)",
+        "highlight": [
+         "30^\\circ"
+        ]
+       }
+      ],
+      "traps": [
+       {
+        "label": "找不到隱藏的圓",
+        "labelEn": "Missing the hidden concyclicity",
+        "zh": "只看兩個等邊三角形的 $60^\\circ$ 時，很難直接算 $\\angle BFD$（因為 $\\triangle DEF$ 的傾角並未固定）；關鍵是看到 $\\angle CFD = \\angle CBD = 60^\\circ$ 推出 $C, D, B, F$ 四點共圓。",
+        "en": "The tilt of triangle DEF is not fixed, so angle BFD cannot be found from angle chasing in triangles alone; the key is spotting angle CFD = angle CBD = 60° to prove C, D, B, F concyclic."
+       },
+       {
+        "label": "忘記連 $CD$ 或忽略 $D$ 是中點",
+        "labelEn": "Forgetting to join CD or use the mid-point D",
+        "zh": "如果不連 $CD$ 并用中點條件得到 $\\angle DCB = 30^\\circ$，就算證出共圓也無法把角度帶到 $\\angle BFD$。",
+        "en": "Without joining CD and using mid-point D to find angle DCB = 30°, concyclicity alone cannot determine angle BFD."
+       }
+      ],
+      "tip": {
+       "zh": "當題目沒有畫圓、卻有兩個已知相等的 $60^\\circ$（或直角）同時張向同一條線段時，常可用「同弓形圓周角逆定理」造出隱藏圓來轉角。",
+       "en": "When no circle is drawn but two equal 60° angles stand on the same side of a segment, look for a hidden cyclic quadrilateral via the converse of angles in the same segment."
+      },
+      "alt": [
+       {
+        "name": {
+         "zh": "直接用等邊三角形角平分線得 $\\angle DCB = 30^\\circ$",
+         "en": "Use symmetry of equilateral triangle ABC directly"
+        },
+        "zh": "證出 $C, D, B, F$ 共圓後，由於 $D$ 是等邊 $\\triangle ABC$ 底邊 $AB$ 的中點，$CD$ 同時平分 $\\angle ACB = 60^\\circ$，因此可直接寫 $\\angle DCB = \\frac{1}{2} \\times 60^\\circ = 30^\\circ$，再由同弓形角得 $\\angle BFD = 30^\\circ$。",
+        "en": "After proving C, D, B, F are concyclic, because D is the mid-point of AB in equilateral triangle ABC, CD bisects angle ACB = 60°, giving angle DCB = 30° directly and hence angle BFD = 30°."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -2966,6 +2966,8 @@ ok(P183_DATA.sections.every((s) => s.questions.every((q) => (q.parts || []).leng
   "18.3 每題 parts 分數加總＝題目分數");
 ok(!LABEL_WORDS.some((w) => read("data/src/ch18-3.json").includes(w)),
   "18.3 全部內容沒有標籤學生的字眼");
+all183.forEach((t) => t.dom.window.close());
+all183.length = 0;
 
 /* ── 6f. 課本練習：第 18 章 → 18.4 概率與計數 ─────────────────────────── */
 console.log("\n== 第 18 章 · 18.4 概率與計數（課本練習頁）==");
@@ -3136,6 +3138,8 @@ ok(P184_DATA.sections.every((s) => s.questions.every((q) => stepMarks(q) === q.m
   "18.4 每題 steps 的 (1M)/(1A) 加總＝題目分數");
 ok(!LABEL_WORDS.some((w) => read("data/src/ch18-4.json").includes(w)),
   "18.4 全部內容沒有標籤學生的字眼");
+all184.forEach((t) => t.dom.window.close());
+all184.length = 0;
 
 /* 2026-10-28 老師拍板：c03 的綑綁法掛上 `tie-up` 示範（同 5 人 A、B 相鄰的例子一致）；
    其餘三張卡保持靜態（下捨入示範仍然掛在 18.2 c02） */
@@ -4445,6 +4449,114 @@ ok(mc14Xs.length>=2 && Math.abs(mc14Xs[1]-mc14Xs[0])>=30,
  'Ch10: close roots/endpoints (MC14 44 & 46) are separated automatically without label collision');
 iqMc14Page.dom.window.close();
 iqNegative.dom.window.close();iqHarness.dom.window.close();
+
+/* ── 6d. 第 11 章測驗檢討（ch11-quiz：Quiz 4 ＋ Ch.11 同步圖解）──────────── */
+console.log("\n== Chapter 11 Quiz 4 (ch11-quiz): 9 questions, answer inputs & step players ==");
+const q11Data = JSON.parse(read("data/src/ch11-quiz.json"));
+const q11Meta = INDEX.parts.find((p) => p.id === "ch11-quiz");
+const q11Qs = q11Data.sections.flatMap((s) => s.questions);
+const q11Players = q11Qs.map((q) => q.anim).concat((q11Data.cards || []).map((c) => c.demo.opts.anim));
+ok(!!q11Meta && q11Meta.group === "quiz" && q11Meta.answerInput === true &&
+  q11Meta.stats.questions === 9 && q11Meta.stats.marks === 28 && q11Meta.stats.bonus === 3,
+  "ch11-quiz: site.json metadata, group, answerInput and mark totals agree");
+ok(q11Qs.length === 9 && q11Data.sections.map((s) => s.questions.length).join(",") === "4,5" &&
+  q11Qs.filter((q) => q.type === "mc").map((q) => q.answer).join(",") === "C,B,B,A",
+  "ch11-quiz: 4 MC + 5 conventional/bonus questions with official answers C,B,B,A");
+const q11Home = boot("index.html");
+ok(q11Home.$$("#parts .part-btn").some((b) => /Quiz 4/.test(b.textContent)),
+  "ch11-quiz: appears in Quiz reviews on index.html");
+q11Home.dom.window.close();
+const q11Ov = boot("quiz.html", "?c=ch11-quiz&p=0");
+ok(q11Ov.$$("#pagenav .pg").length === 10 && q11Ov.$$(".how-row").length === 4 &&
+  q11Ov.$$(".cg-split").length === 2 && q11Ov.$$(".katex-error").length === 0,
+  "ch11-quiz: overview has 10 pages, 4 introSteps and 2 interactive circle review cards");
+q11Ov.dom.window.close();
+let q11PagesOk = true, q11McOk = true, q11InputOk = true, q11B1Ok = false, q11NoCircleCount = 0;
+const q11ExpectedInputs = {
+  "ch11-quiz-B1": ["15", "9"],
+  "ch11-quiz-B2": ["24"],
+  "ch11-quiz-B3": ["135"],
+  "ch11-quiz-B4": ["71"],
+  "ch11-quiz-bonus": ["30"],
+};
+for (const [idx, q] of q11Qs.entries()) {
+  const page = boot("quiz.html", `?c=ch11-quiz&p=${idx + 1}`, null, "show");
+  if (page.$$(".katex-error").length || !page.$(".sol-card") || !page.$(".cg-split") ||
+      !page.$(".kw") || (q.bonus && !page.$(".q-bonus"))) q11PagesOk = false;
+  if (q.id === "ch11-quiz-B1") {
+    const initMc = page.$('[data-length="MC"]').textContent === "x cm";
+    while (!page.$(".cg-next").disabled) page.$(".cg-next").click();
+    const solvedMc = page.$('[data-length="MC"]').textContent === "9 cm";
+    page.$(".cg-restart").click();
+    q11B1Ok = initMc && solvedMc && page.$('[data-length="MC"]').textContent === "x cm";
+  }
+  if ((q.id === "ch11-quiz-B4" || q.id === "ch11-quiz-bonus") && page.$$(".cg-circle").length === 0) {
+    q11NoCircleCount++;
+  }
+  if (q.type === "mc") {
+    const wrong = Object.keys(q.options).find((k) => k !== q.answer);
+    page.$(`[data-opt="${wrong}"]`).click();
+    if ((page.store().done || {})[q.id]) q11McOk = false;
+    page.$("[data-check]").click();
+    if ((page.store().done || {})[q.id]) q11McOk = false;
+    page.$(`[data-opt="${q.answer}"]`).click();
+    if ((page.store().done || {})[q.id]) q11McOk = false;
+    page.$("[data-check]").click();
+    if (!(page.store().done || {})[q.id]) q11McOk = false;
+  } else {
+    const want = q11ExpectedInputs[q.id];
+    if (page.$$(".ans-input").length !== want.length) q11InputOk = false;
+    ansType(page, 0, "999");
+    ansSub(page).click();
+    if ((page.store().done || {})[q.id]) q11InputOk = false;
+    want.forEach((v, j) => ansType(page, j, v));
+    ansSub(page).click();
+    if (!(page.store().done || {})[q.id] || page.$$(".ans-input").some((n) => !n.disabled)) q11InputOk = false;
+  }
+  page.dom.window.close();
+}
+ok(q11PagesOk, "ch11-quiz: all 9 pages render bilingual solutions, keywords, circle players and valid KaTeX");
+ok(q11McOk, "ch11-quiz: all 4 MC questions require submission, allow retry and grade C,B,B,A");
+ok(q11InputOk, "ch11-quiz: all 5 conventional/bonus questions grade numeric answer inputs accurately");
+
+let q11FormulaOk = true, q11SegmentsOk = true, q11ReplayOk = true;
+for (const anim of q11Players) {
+  chordPage.doc.body.replaceChildren();
+  chordPage.ctx.window.S5A_CIRCLE.mount(chordPage.doc.body, anim);
+  const state = () => JSON.stringify([
+    chordPage.$(".cg-svg").textContent,
+    chordPage.$(".cg-say").textContent,
+    chordPage.$$("[data-segment]").map((n) => n.getAttribute("data-segment")),
+  ]);
+  const initial = state(), states = [];
+  let segments = new Set();
+  for (const [i, step] of anim.steps.entries()) {
+    chordPage.$(".cg-next").click();
+    const now = chordPage.$$("[data-segment]").map((n) => n.getAttribute("data-segment"));
+    if ([...segments].some((k) => !now.includes(k)) || new Set(now).size !== now.length) q11SegmentsOk = false;
+    segments = new Set(now);
+    if (chordPage.$(".cg-progress .l-en").textContent !== `Step ${i + 1} of ${anim.steps.length}` ||
+        chordPage.$(".cg-ref").textContent !== (step.ref || "") ||
+        chordPage.$$(".katex-error").length ||
+        chordPage.$$(".cg-en .cg-equation annotation").map((n) => n.textContent).join("\n") !==
+          step.mathLines.map((line) => "\\displaystyle " + line).join("\n") ||
+        chordPage.$$(".cg-svg [d]").some((n) => /NaN|undefined/.test(n.getAttribute("d")))) q11FormulaOk = false;
+    states.push(state());
+  }
+  for (let i = states.length - 2; i >= 0; i--) {
+    chordPage.$(".cg-back").click();
+    if (state() !== states[i]) q11ReplayOk = false;
+  }
+  chordPage.$(".cg-restart").click();
+  if (state() !== initial || chordPage.$(".cg-equation") || chordPage.$(".cg-ref").textContent ||
+      !chordPage.$(".cg-back").disabled) q11ReplayOk = false;
+}
+ok(q11Players.length === 11 && q11FormulaOk,
+  "ch11-quiz: all 11 circle players synchronise figures, bilingual formulas and theorem reasons");
+ok(q11SegmentsOk, "ch11-quiz: constructed lines and radii persist without duplicate segments");
+ok(q11ReplayOk, "ch11-quiz: Back and Restart restore every frame cleanly");
+ok(q11B1Ok, "ch11-quiz B1: solving replaces x cm with 9 cm and Restart restores x cm");
+ok(q11NoCircleCount === 2, "ch11-quiz: concyclicity proof questions (B4, Bonus) omit the unproved circle");
 
 console.log("\n" + (fails ? "有 " + fails + " 項未通過" : "全部通過 all smoke tests passed"));
 process.exit(fails ? 1 : 0);

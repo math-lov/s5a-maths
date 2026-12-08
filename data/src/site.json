@@ -172,6 +172,57 @@
     }
    },
    {
+    "id": "ch11-quiz",
+    "answerInput": true,
+    "group": "quiz",
+    "kind": {
+     "zh": "測驗檢討",
+     "en": "Quiz review"
+    },
+    "unit": {
+     "zh": "第 11 章 · 圓形的基本性質（一）",
+     "en": "Chapter 11 · Basic Properties of Circles (I)"
+    },
+    "title": {
+     "zh": "第 11 章 測驗檢討（Quiz 4）",
+     "en": "Chapter 11 Quiz 4 Review"
+    },
+    "meta": {
+     "paper": "S.5 Mathematics · Chapter Test 4 (Ch. 11)",
+     "marks": 28,
+     "sections": [
+      {
+       "id": "A",
+       "marks": 8,
+       "title": {
+        "zh": "甲部 · 多項選擇題",
+        "en": "Section A · Multiple choice"
+       }
+      },
+      {
+       "id": "B",
+       "marks": 20,
+       "title": {
+        "zh": "乙部 · 長題目",
+        "en": "Section B · Conventional questions"
+       }
+      }
+     ]
+    },
+    "stats": {
+     "questions": 9,
+     "marks": 28,
+     "mc": 4,
+     "long": 5,
+     "bonus": 3
+    },
+    "status": "ready",
+    "source": {
+     "zh": "校本 S5 Chapter Test 4（Quiz 4：Ch. 11 Basic Properties of Circles (I)）＋ 官方題解",
+     "en": "School S5 Chapter Test 4 (Quiz 4: Ch. 11 Basic Properties of Circles (I)) with the official solutions"
+    }
+   },
+   {
     "id": "ut-review",
     "answerInput": true,
     "group": "quiz",
@@ -1208,8 +1259,8 @@
    ]
   },
   "comingSoon": {
-   "zh": "之後會陸續加入其他章節測驗、課本練習與考試檢討 —— 資料放在 data/src/，加一個檔案就可以。第 17 章三節、「17 測前溫習」、「第 17 章 測驗檢討」、第 18 章四節、「18 溫習」、「第 18 章 測驗檢討」及統測乙部檢討都已上線。",
-   "en": "More chapter tests, classwork and exam reviews will be added; each part is a single file in data/src/. The three sections of Chapter 17 with 17 Pre-test Revision and the Chapter 17 Quiz Review, the four sections of Chapter 18 with 18 Revision and the Chapter 18 Quiz Review, and the Uniform Test Section B review are online."
+   "zh": "之後會陸續加入其他章節測驗、課本練習與考試檢討 —— 資料放在 data/src/，加一個檔案就可以。第 10、11、12、17、18 章課本練習與測驗檢討，以及統測乙部檢討都已上線。",
+   "en": "More chapter tests, classwork and exam reviews will be added; each part is a single file in data/src/. The classwork and quiz reviews for Chapters 10, 11, 12, 17 and 18, along with the Uniform Test Section B review, are online."
   }
  }
 }
