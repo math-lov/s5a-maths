@@ -151,6 +151,14 @@
          "given",
          22,
          "sq"
+        ],
+        [
+         "A",
+         "O",
+         "C",
+         "x",
+         "given",
+         34
         ]
        ]
       },
@@ -209,16 +217,8 @@
           "A",
           "O",
           "M",
-          "32°",
+          "x",
           "claim",
-          34
-         ],
-         [
-          "A",
-          "O",
-          "C",
-          "32°",
-          "given",
           34
          ]
         ],
@@ -255,8 +255,8 @@
       "cx": 210,
       "cy": 205,
       "intro": {
-       "zh": "已知等弦 AB = AC 及兩條垂線，按下一步跟隨證明流程。",
-       "en": "Given equal chords AB = AC and two perpendiculars, follow the proof step by step."
+       "zh": "已知等弦 AB = AC、兩條垂線及 ∠OAN = x，按下一步跟隨證明流程。",
+       "en": "Given equal chords AB = AC, two perpendiculars and ∠OAN = x, follow the proof step by step."
       }
      }
     }
@@ -277,7 +277,7 @@
     "\\angle ADB = \\angle ACB \\implies A, B, C, D \\text{ are concyclic}"
    ],
    "warn": {
-    "zh": "證出四點共圓之前，不可先寫「同弓形內的圓周角」；寫理由時也要區分逆定理 `(converse of ∠s in the same segment)` 與正向性質 `(∠s in the same segment)`。",
+    "zh": "證出四點共圓之前，不可先寫「同弓形內的圓周角」；寫理由時也要區分逆定理 (converse of ∠s in the same segment) 與正向性質 (∠s in the same segment)。",
     "en": "Do not cite angles in the same segment before concyclicity is proved, and distinguish the converse test from the forward theorem in your written reasons."
    },
    "vocab": [
@@ -364,6 +364,14 @@
          "37°",
          "given",
          34
+        ],
+        [
+         "C",
+         "D",
+         "K",
+         "33°",
+         "given",
+         42
         ]
        ]
       },
@@ -417,14 +425,6 @@
           "33°",
           "claim",
           36
-         ],
-         [
-          "C",
-          "D",
-          "K",
-          "33°",
-          "given",
-          42
          ]
         ],
         "final": true,
@@ -447,8 +447,8 @@
       "cx": 205,
       "cy": 240,
       "intro": {
-       "zh": "沒有畫出圓之前，先檢查同側對著同一線段的兩隻角是否相等。",
-       "en": "Without a drawn circle, check whether two angles on the same side of a chord are equal."
+       "zh": "沒有畫出圓之前，已知 ∠ADB = 37° 及 ∠ACD = 33°，先檢查同側對著同一線段的兩隻角是否相等。",
+       "en": "Without a drawn circle, with ∠ADB = 37° and ∠ACD = 33° given, check whether two angles on the same side of a chord are equal."
       }
      }
     }
@@ -766,7 +766,7 @@
          "zh": "第 2 步 · 證直角三角形全等，得 $\\angle OAM = 32^\\circ$",
          "en": "Step 2 · Prove congruence to find angle OAM"
         },
-        "math": "\\triangle OMA \\cong \\triangle ONA \\; (\\text{RHS}) \\implies \\angle OAM = \\angle OAN = 32^\\circ",
+        "math": "\\triangle OMA \\cong \\triangle ONA \\; (\\text{RHS})\n\\implies \\angle OAM = \\angle OAN = 32^\\circ",
         "zh": "在 $\\triangle OMA$ 和 $\\triangle ONA$ 中，$\\angle OMA = \\angle ONA = 90^\\circ$、$AO = AO$（公共邊）、$OM = ON$（已證），因此 $\\triangle OMA \\cong \\triangle ONA$（RHS），對應角 $\\angle OAM = \\angle OAN = 32^\\circ$。",
         "en": "In triangles OMA and ONA, both angles at M and N are 90°, AO is a common hypotenuse and OM = ON. By RHS they are congruent, so angle OAM = angle OAN = 32°."
        },
@@ -1642,10 +1642,6 @@
        [
         "O",
         "A"
-       ],
-       [
-        "O",
-        "C"
        ]
       ],
       "givens": {
@@ -1839,7 +1835,7 @@
          "zh": "第 1 步 · 找出 $\\angle AOC$",
          "en": "Step 1 · Find angle AOC"
         },
-        "math": "OC = OA \\implies \\angle OCA = \\angle OAC = 18^\\circ, \\quad \\angle AOC = 180^\\circ - 18^\\circ - 18^\\circ = 144^\\circ",
+        "math": "OC = OA \\implies \\angle OCA = \\angle OAC = 18^\\circ\n\\angle AOC = 180^\\circ - 18^\\circ - 18^\\circ = 144^\\circ",
         "zh": "在 $\\triangle OAC$ 中，$OC = OA$（同圓半徑），所以 $\\angle OCA = \\angle OAC = 18^\\circ$，由三角形內角和得 $\\angle AOC = 144^\\circ$。",
         "en": "In triangle OAC, OC = OA (radii), so angle OCA = angle OAC = 18°. By the angle sum of a triangle, angle AOC = 144°."
        },
@@ -1848,7 +1844,7 @@
          "zh": "第 2 步 · 按弧長比例求 $\\angle AOD$",
          "en": "Step 2 · Use the arc ratio to find angle AOD"
         },
-        "math": "\\overset{\\frown}{AC} : \\overset{\\frown}{AD} = (5 + 1) : 5 = 6 : 5 \\implies \\angle AOD = \\frac{5}{6} \\times 144^\\circ = 120^\\circ",
+        "math": "\\overset{\\frown}{AC} : \\overset{\\frown}{AD} = (5 + 1) : 5 = 6 : 5\n\\implies \\angle AOD = \\frac{5}{6} \\times 144^\\circ = 120^\\circ",
         "zh": "點 $D$ 位於劣弧 $AC$ 上，故 $\\overset{\\frown}{AC}$ 共佔 $5 + 1 = 6$ 份。按弧長與圓心角成比例，得 $\\angle AOD = \\frac{5}{6} \\times 144^\\circ = 120^\\circ$。",
         "en": "Since D lies on minor arc AC, arc AC consists of 5 + 1 = 6 parts. Because arcs are proportional to central angles, angle AOD = (5/6) × 144° = 120°."
        },
@@ -2634,7 +2630,7 @@
          "zh": "第 4 步 · 在等腰 $\\triangle ACD$ 求 $\\angle ADC$",
          "en": "Step 4 · Find angle ADC in isosceles triangle ACD"
         },
-        "math": "\\angle CAD = \\angle CDA, \\quad \\angle ADC = \\frac{180^\\circ - 48^\\circ}{2} = 66^\\circ",
+        "math": "\\angle CAD = \\angle CDA\n\\angle ADC = \\frac{180^\\circ - 48^\\circ}{2} = 66^\\circ",
         "zh": "因為 $AC = CD$，底角 $\\angle CAD = \\angle CDA$（base $\\angle$s, isos. $\\triangle$）。在 $\\triangle ACD$ 中 $\\angle CAD + \\angle CDA + \\angle ACD = 180^\\circ$（原卷題解誤印為重複的 $\\angle ADC$），計得 $\\angle ADC = 66^\\circ$。",
         "en": "Since AC = CD, base angles CAD and CDA are equal. By the angle sum of triangle ACD (noting that the original marking sheet misprints angle ACD as angle ADC), angle ADC = (180° − 48°)/2 = 66°.",
         "marking": "(1M)"
@@ -2674,11 +2670,11 @@
       "alt": [
        {
         "name": {
-         "zh": "改連 $BC$ 利用半圓直角",
-         "en": "Join BC instead to use the semicircle right angle"
+         "zh": "改連 $BC$ 利用半圓直角與對角互補",
+         "en": "Join BC instead to use the semicircle right angle and cyclic opposite angles"
         },
-        "zh": "連接 $BC$ 得 $\\angle BCD = 90^\\circ$。由等弦 $AC = CD$ 得 $\\angle CBA = \\angle CBD$（同圓等弦對等角），故 $\\angle CBD = \\frac{1}{2}\\angle ABD$？小心：只有 $A, B, C, D$ 依序排列且 $AB$ 不一定是切線，$B$ 點總角是 $\\angle ABD + \\angle DBC = \\angle ABC$，而 $\\angle CAB = \\angle CDB$。最穩妥仍是按主解法連 $AD$，一步便得 $\\angle ACD = 48^\\circ$ 與 $\\angle BDA = 42^\\circ$。",
-        "en": "Joining BC gives angle BCD = 90°; then angle ACB = angle ADB and angle CBD = angle CAD = angle ADC = 90° − angle BDC. Solving angle BDC + (90° − angle BDC)/2? More cleanly, in triangle BCD, angle CBD = angle CAD = angle CDA = 42° + angle BDC, so (42° + angle BDC) + angle BDC + 90° = 180°, giving 2∠BDC = 48° and ∠BDC = 24°."
+        "zh": "連接 $BC$，由半圓圓周角得 $\\angle BCD = 90^\\circ$。因為等弦 $AC = CD$ 所對的圓周角相等，所以 $\\angle ADC = \\angle CBD$。在圓內接四邊形 $ABCD$ 中對角互補，$\\angle ABC + \\angle ADC = 180^\\circ$，代入 $\\angle ABC = 48^\\circ + \\angle CBD$ 與 $\\angle ADC = \\angle CBD$，得 $(48^\\circ + \\angle CBD) + \\angle CBD = 180^\\circ$，即 $\\angle CBD = 66^\\circ$。最後在 $\\triangle BCD$ 中得 $\\angle BDC = 180^\\circ - 90^\\circ - 66^\\circ = 24^\\circ$。",
+        "en": "Join BC so that angle BCD = 90° (angle in a semi-circle). Since equal chords AC = CD subtend equal angles at the circumference, angle ADC = angle CBD. Using supplementary opposite angles in cyclic quadrilateral ABCD gives angle ABC + angle ADC = 180°, so (48° + angle CBD) + angle CBD = 180° and angle CBD = 66°. Finally, in triangle BCD, angle BDC = 180° − 90° − 66° = 24°."
        }
       ]
      }
@@ -2985,7 +2981,7 @@
          "zh": "第 2 步 · 由弧比 $3 : 2 : 1$ 推出等弧與等角",
          "en": "Step 2 · Deduce equal arcs and equal angles from 3 : 2 : 1"
         },
-        "math": "\\overset{\\frown}{BA} : \\overset{\\frown}{AD} : \\overset{\\frown}{DC} = 3 : 2 : 1 \\implies \\overset{\\frown}{BA} = \\overset{\\frown}{ADC} \\implies \\angle ACB = \\angle ABC",
+        "math": "\\overset{\\frown}{BA} : \\overset{\\frown}{AD} : \\overset{\\frown}{DC} = 3 : 2 : 1\n\\implies \\overset{\\frown}{BA} = \\overset{\\frown}{ADC}\n\\implies \\angle ACB = \\angle ABC",
         "zh": "由 $\\overset{\\frown}{BA} : \\overset{\\frown}{AD} : \\overset{\\frown}{DC} = 3 : 2 : 1$ 可知 $\\overset{\\frown}{BA}$ 佔 $3$ 份而 $\\overset{\\frown}{ADC}$ 佔 $2 + 1 = 3$ 份，即 $\\overset{\\frown}{BA} = \\overset{\\frown}{ADC}$。按弧長與圓周角成比例（arcs prop. to $\\angle$s at $\\circ^{\\text{ce}}$），得 $\\angle ACB = \\angle ABC$。",
         "en": "From the arc ratio 3 : 2 : 1, arc BA has 3 parts while arc ADC has 2 + 1 = 3 parts, so arc BA = arc ADC. Since arcs are proportional to angles at the circumference, angle ACB = angle ABC.",
         "marking": "(1M)"
@@ -2995,7 +2991,7 @@
          "zh": "第 3 步 · 在 $\\triangle ABC$ 求 $\\angle ABC$",
          "en": "Step 3 · Find angle ABC in triangle ABC"
         },
-        "math": "\\angle ACB + \\angle ABC + 90^\\circ = 180^\\circ \\implies 2\\angle ABC = 90^\\circ \\implies \\angle ABC = 45^\\circ",
+        "math": "\\angle ACB + \\angle ABC + 90^\\circ = 180^\\circ\n\\implies 2\\angle ABC = 90^\\circ \\implies \\angle ABC = 45^\\circ",
         "zh": "在 $\\triangle ABC$ 中代入 $\\angle ACB = \\angle ABC$ 與 $\\angle BAC = 90^\\circ$，由三角形內角和得 $2\\angle ABC = 90^\\circ$，即 $\\angle ABC = 45^\\circ$。",
         "en": "In triangle ABC, substituting angle ACB = angle ABC and angle BAC = 90° into the angle sum gives 2∠ABC = 90°, so ∠ABC = 45°.",
         "marking": "(1M)"
@@ -3005,7 +3001,7 @@
          "zh": "第 4 步 · 對角互補求 $\\angle ADC$",
          "en": "Step 4 · Use supplementary opposite angles"
         },
-        "math": "\\angle ADC + \\angle ABC = 180^\\circ \\implies \\angle ADC + 45^\\circ = 180^\\circ \\implies \\angle ADC = 135^\\circ",
+        "math": "\\angle ADC + \\angle ABC = 180^\\circ\n\\implies \\angle ADC + 45^\\circ = 180^\\circ\n\\implies \\angle ADC = 135^\\circ",
         "zh": "在圓內接四邊形 $ABCD$ 中，對角互補（opp. $\\angle$s, cyclic quad.），因此 $\\angle ADC = 180^\\circ - 45^\\circ = 135^\\circ$。",
         "en": "Opposite angles of cyclic quadrilateral ABCD are supplementary, so angle ADC = 180° − 45° = 135°.",
         "marking": "(1M)(1A)",
@@ -3231,11 +3227,10 @@
         ]
        },
        {
-        "zh": "(a) ∠ADB 與 ∠ACB 同在弦 AB 的一側且均等於 37°，故四點共圓：$\\angle ADB = \\angle ACB = 37^\\circ\\quad ABCD\\text{ is a cyclic quadrilateral}$。",
-        "en": "(a) Angles ADB and ACB lie on the same side of segment AB and both equal 37°, so ABCD is cyclic: $\\angle ADB = \\angle ACB = 37^\\circ\\quad ABCD\\text{ is a cyclic quadrilateral}$.",
+        "zh": "(a) ∠ADB 與 ∠ACB 同在弦 AB 的一側且均等於 37°，故 ABCD 四點共圓：$\\angle ADB = \\angle ACB = 37^\\circ$。",
+        "en": "(a) Angles ADB and ACB lie on the same side of segment AB and both equal 37°, so ABCD is cyclic: $\\angle ADB = \\angle ACB = 37^\\circ$.",
         "mathLines": [
-         "\\angle ADB = \\angle ACB = 37^\\circ",
-         "ABCD\\text{ is a cyclic quadrilateral}"
+         "\\angle ADB = \\angle ACB = 37^\\circ"
         ],
         "ref": "(converse of ∠s in the same segment)",
         "polygons": [
@@ -3408,7 +3403,7 @@
          "zh": "第 2 步 · 比較對著 $AB$ 的角，證得共圓",
          "en": "Step 2 · Compare the angles on AB to conclude concyclicity"
         },
-        "math": "\\angle ADB = \\angle ACB = 37^\\circ \\implies ABCD\\text{ is a cyclic quadrilateral}",
+        "math": "\\angle ADB = \\angle ACB = 37^\\circ\n\\implies ABCD\\text{ is a cyclic quadrilateral}",
         "zh": "由於 $\\angle ADB = \\angle ADK = 37^\\circ = \\angle ACB$，且 $C, D$ 在 $AB$ 的同一側，因此 $ABCD$ 是圓內接四邊形（converse of $\\angle$s in the same segment）。官評註明：理由正確才給滿 2 分，缺理由只得 1 分。",
         "en": "Since angle ADB = angle ACB = 37° on the same side of AB, ABCD is a cyclic quadrilateral by the converse of angles in the same segment. Both marks require the correct reason.",
         "marking": "(1A)"
@@ -3454,7 +3449,7 @@
        {
         "label": "(a) 未證共圓就寫錯理由方向",
         "labelEn": "(a) Writing the forward theorem instead of the converse",
-        "zh": "(a) 是由「角相等」推「共圓」，理由必須寫 `converse of ∠s in the same segment`，漏寫 `converse of` 會被扣分。",
+        "zh": "(a) 是由「角相等」推「共圓」，理由必須寫 converse of ∠s in the same segment，漏寫 converse of 會被扣分。",
         "en": "Part (a) proves concyclicity from equal angles, so the reason must be the converse of angles in the same segment rather than the forward property."
        },
        {
@@ -3465,7 +3460,7 @@
        }
       ],
       "tip": {
-       "zh": "證明四點共圓時，寫清「對哪條弦、哪兩隻角相等」再附上 `converse of` 理由；進到 (b) 才可使用正向定理把其他角搬過去。",
+       "zh": "證明四點共圓時，寫清「對哪條弦、哪兩隻角相等」再附上 converse of 理由；進到 (b) 才可使用正向定理把其他角搬過去。",
        "en": "When proving concyclicity, identify the shared chord and the two equal angles with the converse reason; only in part (b) should you apply forward cyclic-quadrilateral properties."
       },
       "alt": [
@@ -3634,11 +3629,10 @@
       ],
       "steps": [
        {
-        "zh": "連 CD；兩個等邊三角形給出 ∠CFD = ∠CBD = 60°，且同對 CD 同側，故四點共圓：$\\angle CFD = \\angle CBD = 60^\\circ\\quad C, D, B, F\\text{ are concyclic}$。",
-        "en": "Join CD; the equilateral triangles give angles CFD = CBD = 60° on the same side of CD, so the four points are concyclic: $\\angle CFD = \\angle CBD = 60^\\circ\\quad C, D, B, F\\text{ are concyclic}$.",
+        "zh": "連 CD；兩個等邊三角形給出 ∠CFD = ∠CBD = 60°，且同對 CD 同側，故 C, D, B, F 四點共圓：$\\angle CFD = \\angle CBD = 60^\\circ$。",
+        "en": "Join CD; the equilateral triangles give angles CFD = CBD = 60° on the same side of CD, so C, D, B and F are concyclic: $\\angle CFD = \\angle CBD = 60^\\circ$.",
         "mathLines": [
-         "\\angle CFD = \\angle CBD = 60^\\circ",
-         "C, D, B, F\\text{ are concyclic}"
+         "\\angle CFD = \\angle CBD = 60^\\circ"
         ],
         "ref": "(converse of ∠s in the same segment)",
         "lines": [
@@ -3824,7 +3818,7 @@
          "zh": "第 1 步 · 連 $CD$，證 $C, D, B, F$ 四點共圓",
          "en": "Step 1 · Join CD and prove C, D, B, F are concyclic"
         },
-        "math": "\\text{Join } CD. \\quad \\angle CFD = \\angle CBD = 60^\\circ \\implies C, D, B, F \\text{ are concyclic}",
+        "math": "\\text{Join } CD. \\quad \\angle CFD = \\angle CBD = 60^\\circ\n\\implies C, D, B, F \\text{ are concyclic}",
         "zh": "連接 $CD$。因為 $\\triangle DEF$ 和 $\\triangle ABC$ 都是等邊三角形，且 $C$ 在 $EF$ 上、$D$ 在 $AB$ 上，所以 $\\angle CFD = \\angle CBD = 60^\\circ$。兩角在 $CD$ 同側相等，由同弓形圓周角逆定理（converse of $\\angle$s in the same segment）證得 $C, D, B, F$ 四點共圓。",
         "en": "Join CD. Because triangles DEF and ABC are equilateral with C on EF and D on AB, angle CFD = angle CBD = 60°. Since both lie on the same side of CD, C, D, B and F are concyclic by the converse of angles in the same segment.",
         "marking": "(1M)"
@@ -3834,7 +3828,7 @@
          "zh": "第 2 步 · 證 $CD \\perp AB$（$\\angle CDB = 90^\\circ$）",
          "en": "Step 2 · Show CD is perpendicular to AB"
         },
-        "math": "CA = CB,\\; AD = DB \\implies \\triangle CDA \\cong \\triangle CDB \\; (\\text{SSS}) \\implies \\angle CDA = \\angle CDB = 90^\\circ",
+        "math": "CA = CB,\\; AD = DB\n\\implies \\triangle CDA \\cong \\triangle CDB \\; (\\text{SSS})\n\\implies \\angle CDA = \\angle CDB = 90^\\circ",
         "zh": "在等邊 $\\triangle ABC$ 中，$CA = CB$ 且 $AD = DB$，加上公共邊 $CD$，故 $\\triangle CDA \\cong \\triangle CDB$，從而 $\\angle CDA = \\angle CDB = 90^\\circ$。",
         "en": "In equilateral triangle ABC, CA = CB, AD = DB and CD is common, so triangle CDA is congruent to triangle CDB, giving angle CDA = angle CDB = 90°."
        },
@@ -3843,7 +3837,7 @@
          "zh": "第 3 步 · 在 $\\triangle CDB$ 求 $\\angle DCB$",
          "en": "Step 3 · Find angle DCB in triangle CDB"
         },
-        "math": "\\angle CDB + \\angle CBD + \\angle DCB = 180^\\circ \\implies \\angle DCB = 180^\\circ - 90^\\circ - 60^\\circ = 30^\\circ",
+        "math": "\\angle CDB + \\angle CBD + \\angle DCB = 180^\\circ\n\\implies \\angle DCB = 180^\\circ - 90^\\circ - 60^\\circ = 30^\\circ",
         "zh": "在 $\\triangle CDB$ 應用內角和（原卷題解誤印成三個 $\\angle CDB$ 相加，應為 $\\angle CDB + \\angle CBD + \\angle DCB = 180^\\circ$），得 $\\angle DCB = 180^\\circ - 90^\\circ - 60^\\circ = 30^\\circ$。",
         "en": "By the angle sum of triangle CDB (correcting the printing slip in the original solution sheet), angle DCB = 180° − 90° − 60° = 30°.",
         "marking": "(1M)"

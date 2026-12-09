@@ -4458,20 +4458,20 @@ const q11Qs = q11Data.sections.flatMap((s) => s.questions);
 const q11Players = q11Qs.map((q) => q.anim).concat((q11Data.cards || []).map((c) => c.demo.opts.anim));
 ok(!!q11Meta && q11Meta.group === "quiz" && q11Meta.answerInput === true &&
   q11Meta.stats.questions === 9 && q11Meta.stats.marks === 28 && q11Meta.stats.bonus === 3,
-  "ch11-quiz: site.json metadata, group, answerInput and mark totals agree");
+  "ch11-quiz：site.json 註冊資料、輸入核對開關與總分（28 分＋3 分加分）一致");
 ok(q11Qs.length === 9 && q11Data.sections.map((s) => s.questions.length).join(",") === "4,5" &&
   q11Qs.filter((q) => q.type === "mc").map((q) => q.answer).join(",") === "C,B,B,A",
-  "ch11-quiz: 4 MC + 5 conventional/bonus questions with official answers C,B,B,A");
+  "ch11-quiz：收齊 4 題選擇題與 5 題長題／加分題，官方答案為 C,B,B,A");
 const q11Home = boot("index.html");
 ok(q11Home.$$("#parts .part-btn").some((b) => /Quiz 4/.test(b.textContent)),
-  "ch11-quiz: appears in Quiz reviews on index.html");
+  "ch11-quiz：首頁測驗檢討清單顯示第 11 章測驗檢討（Quiz 4）");
 q11Home.dom.window.close();
 const q11Ov = boot("quiz.html", "?c=ch11-quiz&p=0");
 ok(q11Ov.$$("#pagenav .pg").length === 10 && q11Ov.$$(".how-row").length === 4 &&
   q11Ov.$$(".cg-split").length === 2 && q11Ov.$$(".katex-error").length === 0,
-  "ch11-quiz: overview has 10 pages, 4 introSteps and 2 interactive circle review cards");
+  "ch11-quiz：總覽頁含 10 個分頁按鈕、4 條使用方法步驟與 2 張互動圓幾何卡");
 q11Ov.dom.window.close();
-let q11PagesOk = true, q11McOk = true, q11InputOk = true, q11B1Ok = false, q11NoCircleCount = 0;
+let q11PagesOk = true, q11McOk = true, q11InputOk = true, q11B1Ok = false, q11A4OcOk = false, q11NoCircleCount = 0;
 const q11ExpectedInputs = {
   "ch11-quiz-B1": ["15", "9"],
   "ch11-quiz-B2": ["24"],
@@ -4483,6 +4483,12 @@ for (const [idx, q] of q11Qs.entries()) {
   const page = boot("quiz.html", `?c=ch11-quiz&p=${idx + 1}`, null, "show");
   if (page.$$(".katex-error").length || !page.$(".sol-card") || !page.$(".cg-split") ||
       !page.$(".kw") || (q.bonus && !page.$(".q-bonus"))) q11PagesOk = false;
+  if (q.id === "ch11-quiz-A4") {
+    const seg0 = page.$$("[data-segment]").map((n) => n.getAttribute("data-segment"));
+    page.$(".cg-next").click();
+    const seg1 = page.$$("[data-segment]").map((n) => n.getAttribute("data-segment"));
+    q11A4OcOk = !seg0.includes("C:O") && seg1.includes("C:O");
+  }
   if (q.id === "ch11-quiz-B1") {
     const initMc = page.$('[data-length="MC"]').textContent === "x cm";
     while (!page.$(".cg-next").disabled) page.$(".cg-next").click();
@@ -4515,9 +4521,9 @@ for (const [idx, q] of q11Qs.entries()) {
   }
   page.dom.window.close();
 }
-ok(q11PagesOk, "ch11-quiz: all 9 pages render bilingual solutions, keywords, circle players and valid KaTeX");
-ok(q11McOk, "ch11-quiz: all 4 MC questions require submission, allow retry and grade C,B,B,A");
-ok(q11InputOk, "ch11-quiz: all 5 conventional/bonus questions grade numeric answer inputs accurately");
+ok(q11PagesOk, "ch11-quiz：全部 9 題皆正確渲染雙語題解、題目字眼、同步圖解及無錯 KaTeX");
+ok(q11McOk, "ch11-quiz：全部 4 題選擇題須先提交才核對、容許重試並正確評分");
+ok(q11InputOk, "ch11-quiz：全部 5 題長題／加分題數字輸入格皆正確判對判錯");
 
 let q11FormulaOk = true, q11SegmentsOk = true, q11ReplayOk = true;
 for (const anim of q11Players) {
@@ -4552,11 +4558,12 @@ for (const anim of q11Players) {
       !chordPage.$(".cg-back").disabled) q11ReplayOk = false;
 }
 ok(q11Players.length === 11 && q11FormulaOk,
-  "ch11-quiz: all 11 circle players synchronise figures, bilingual formulas and theorem reasons");
-ok(q11SegmentsOk, "ch11-quiz: constructed lines and radii persist without duplicate segments");
-ok(q11ReplayOk, "ch11-quiz: Back and Restart restore every frame cleanly");
-ok(q11B1Ok, "ch11-quiz B1: solving replaces x cm with 9 cm and Restart restores x cm");
-ok(q11NoCircleCount === 2, "ch11-quiz: concyclicity proof questions (B4, Bonus) omit the unproved circle");
+  "ch11-quiz：全部 11 個圓幾何播放器皆同步更新圖形、雙語數式與定理簡寫");
+ok(q11SegmentsOk, "ch11-quiz：輔助線與半徑繪出後保持存在且不重複");
+ok(q11ReplayOk, "ch11-quiz：上一步與重播完整還原每一步圖文狀態");
+ok(q11A4OcOk, "ch11-quiz A4：原圖不預先畫出 OC，第 1 步才連半徑 OC");
+ok(q11B1Ok, "ch11-quiz B1：解出 x 後以 9 cm 取代 x cm，重播時還原 x cm");
+ok(q11NoCircleCount === 2, "ch11-quiz：證四點共圓題目（B4、Bonus）不預先畫圓");
 
 console.log("\n" + (fails ? "有 " + fails + " 項未通過" : "全部通過 all smoke tests passed"));
 process.exit(fails ? 1 : 0);

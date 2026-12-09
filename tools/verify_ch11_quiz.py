@@ -19,32 +19,32 @@ def near(a, b, label):
     assert a is not None and math.isclose(a, b, abs_tol=1e-7), (label, a, b)
 
 
-def angle(p, n):
-    return ang(p[n[0]], p[n[1]], p[n[2]])
+def angle(points, names):
+    return ang(points[names[0]], points[names[1]], points[names[2]])
 
 
-def length(p, n):
-    return math.dist(p[n[0]], p[n[1]])
+def length(points, names):
+    return math.dist(points[names[0]], points[names[1]])
 
 
-def parallel(p, a, b):
-    u = [p[a[1]][i] - p[a[0]][i] for i in (0, 1)]
-    v = [p[b[1]][i] - p[b[0]][i] for i in (0, 1)]
-    near(u[0] * v[1] - u[1] * v[0], 0, "parallel " + a + " " + b)
+def parallel(points, seg_a, seg_b):
+    u = [points[seg_a[1]][i] - points[seg_a[0]][i] for i in (0, 1)]
+    v = [points[seg_b[1]][i] - points[seg_b[0]][i] for i in (0, 1)]
+    near(u[0] * v[1] - u[1] * v[0], 0, "parallel " + seg_a + " " + seg_b)
 
 
-def collinear(p, n):
-    for c in n[2:]:
-        parallel(p, n[:2], n[0] + c)
+def collinear(points, names):
+    for c in names[2:]:
+        parallel(points, names[:2], names[0] + c)
 
 
-def cyclic(p, n):
-    near(angle(p, n[:3]) + angle(p, n[2:] + n[:1]), 180, "cyclic " + n)
+def cyclic(points, names):
+    near(angle(points, names[:3]) + angle(points, names[2:] + names[:1]), 180, "cyclic " + names)
 
 
-def arc_deg(p, a, b, avoid=None):
-    heading = lambda k: math.degrees(math.atan2(p[k][1], p[k][0])) % 360
-    aa, bb = heading(a), heading(b)
+def arc_deg(points, start_pt, end_pt, avoid=None):
+    heading = lambda k: math.degrees(math.atan2(points[k][1], points[k][0])) % 360
+    aa, bb = heading(start_pt), heading(end_pt)
     delta = (bb - aa) % 360
     if avoid:
         return 360 - delta if (heading(avoid) - aa) % 360 < delta else delta
@@ -197,6 +197,18 @@ for code, q in Q.items():
         for names in re.findall(r"\\angle\s+([A-Z]{3})", chain):
             assert shown.get(wedge(p, names)) == value + "°", (code, names, value, shown)
             given_count += 1
+
+assert "`" not in (ROOT / "data/src/ch11-quiz.json").read_text(encoding="utf-8"), "no markdown backticks"
+assert ["O", "C"] not in Q["A4"]["anim"]["segments"] and ["C", "O"] not in Q["A4"]["anim"]["segments"], "A4 omits OC initially"
+
+for code, q in Q.items():
+    for step in q["anim"]["steps"]:
+        assert not any("concyclic" in m or "cyclic quadrilateral" in m for m in step["mathLines"]), (code, step["mathLines"])
+    for step in q["solution"]["steps"]:
+        for line in (step.get("math") or "").split("\n"):
+            disp = re.sub(r"\\(?:text|mathrm|overset\{\\frown\})\s*\{([^{}]*)\}", r"\1", line)
+            disp = re.sub(r"\\[a-zA-Z]+", "X", disp).replace("{", "").replace("}", "")
+            assert len(disp) <= 44, (code, "long math line", len(disp), line)
 
 print("PASS: 9 questions + %d cards verified (%d initial numerical angle givens matched)"
       % (len(DATA.get("cards", [])), given_count))
